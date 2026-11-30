@@ -160,6 +160,48 @@
       color: var(--text-main);
     }
 
+    .team-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-top: 18px;
+      margin-bottom: 10px;
+    }
+
+    .team-heading::before {
+      content: "";
+      width: 3px;
+      height: 16px;
+      background-color: var(--accent-gold);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .team-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .team-item {
+      background-color: rgba(6, 19, 36, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: #b7c8de;
+    }
+
+    .team-item strong {
+      color: var(--text-gold);
+    }
+
     @media (max-width: 700px) {
       .header-inner {
         padding: 12px 14px;
@@ -207,6 +249,14 @@
       <h1 class="card-title">Quiénes Somos</h1>
       <p><strong>A Ras de Calle</strong> nace con la vocación de dar visibilidad, rigor y cercanía al fútbol modesto y territorial de la provincia de Sevilla. Creemos que cada categoría, desde la 3ª RFEF hasta el fútbol provincial y local, merece un seguimiento profesional y detallado.</p>
       <p>Formamos un equipo apasionado por el periodismo deportivo y el deporte de cercanía, comprometidos en ofrecer información actualizada, resultados al instante y un punto de encuentro real para aficionados, jugadores y clubes.</p>
+
+      <h2 class="team-heading">Equipo del Proyecto</h2>
+      <ul class="team-list">
+        <li class="team-item"><strong>CEOs del Proyecto:</strong> Ernesto y Mario.</li>
+        <li class="team-item"><strong>Diseño y Programación Web:</strong> Piña.</li>
+        <li class="team-item"><strong>Community Managers de X:</strong> Yerai y Julio.</li>
+        <li class="team-item"><strong>Community Managers de Instagram:</strong> Víctor y Álvaro.</li>
+      </ul>
     </section>
   </main>
 </body>
