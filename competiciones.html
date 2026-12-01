@@ -10,6 +10,7 @@
       --bg-header: #051120;
       --bg-card: #0c213d;
       --bg-card-hover: #10294b;
+      --bg-surface: #08182e;
       --border-subtle: rgba(148, 178, 214, 0.14);
       --border-gold: #c99214;
       --accent-gold: #dfa215;
@@ -19,40 +20,48 @@
       --text-gold: #e0a419;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-page);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.45;
+      line-height: 1.5;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    /* Cabecera y navegación */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 10px;
+      background: var(--accent-gold);
+      color: #071324;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 6px;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 14px; }
+
     .site-header {
       background-color: var(--bg-header);
       border-bottom: 1px solid var(--border-gold);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
 
     .header-inner {
-      max-width: 1380px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
     }
@@ -62,7 +71,7 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       white-space: nowrap;
@@ -72,25 +81,25 @@
       background-color: var(--accent-gold);
       color: #071324;
       font-weight: 900;
-      font-size: 0.78rem;
-      padding: 3px 7px;
-      border-radius: 4px;
+      font-size: 0.8rem;
+      padding: 4px 8px;
+      border-radius: 5px;
       line-height: 1.1;
     }
 
     .nav-list {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       list-style: none;
     }
 
     .nav-link {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       font-weight: 600;
       color: #d6e2f0;
       border: 1px solid rgba(148, 178, 214, 0.16);
@@ -112,137 +121,176 @@
       font-weight: 700;
     }
 
-    /* Contenedor principal */
-    .main-container {
-      max-width: 1020px;
+    .container {
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+      padding: 0 24px;
+      width: 100%;
     }
 
-    .page-header-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 22px 24px;
+    .page-head {
+      padding: 36px 0 24px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .page-kicker {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--text-gold);
       margin-bottom: 6px;
     }
 
     .page-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 6px;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 8px;
     }
 
-    .page-subtitle {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    .page-desc {
+      color: #b7c8de;
+      font-size: 0.94rem;
     }
 
-    .categories-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .cats-stack {
+      padding: 28px 0 48px;
+      display: flex;
+      flex-direction: column;
       gap: 16px;
     }
 
     .cat-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+      border-radius: 12px;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .cat-card:hover {
       background-color: var(--bg-card-hover);
       border-color: rgba(223, 162, 21, 0.45);
-      transform: translateY(-1px);
     }
 
-    .cat-badge {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-gold);
-      margin-bottom: 6px;
+    .cat-number {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #071324;
+      background-color: var(--accent-gold);
+      padding: 10px 14px;
+      border-radius: 10px;
     }
 
-    .cat-name {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 6px;
+    .cat-body h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
     }
 
-    .cat-desc {
-      font-size: 0.83rem;
+    .cat-body p {
+      font-size: 0.88rem;
       color: #b7c8de;
     }
 
-    .cat-footer {
+    .cat-actions {
       display: flex;
       gap: 10px;
-      padding-top: 4px;
+      flex-wrap: wrap;
     }
 
-    .btn-action {
-      flex: 1;
-      text-align: center;
-      padding: 8px 12px;
+    .btn-small {
+      background-color: var(--bg-surface);
+      color: var(--text-gold);
+      border: 1px solid rgba(223, 162, 21, 0.35);
       border-radius: 8px;
+      padding: 8px 14px;
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--text-main);
-      background-color: rgba(6, 19, 36, 0.65);
-      border: 1px solid rgba(148, 178, 214, 0.2);
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: all 0.15s ease;
     }
 
-    .btn-action:hover {
+    .btn-small:hover {
       background-color: var(--accent-gold);
       color: #071324;
-      border-color: var(--accent-gold);
     }
 
-    @media (max-width: 700px) {
-      .header-inner {
-        padding: 12px 14px;
-        gap: 12px;
-      }
+    .site-footer {
+      margin-top: auto;
+      background-color: var(--bg-header);
+      border-top: 1px solid var(--border-subtle);
+      padding: 44px 0 28px;
+    }
 
-      .main-container {
-        padding: 20px 14px 48px;
-      }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
 
-      .categories-grid {
-        grid-template-columns: 1fr;
-      }
+    .footer-desc {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-top: 12px;
+      max-width: 300px;
+    }
+
+    .footer-col h3 {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-gold);
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: #b7c8de;
+    }
+
+    .footer-links a:hover { color: var(--text-gold); }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 820px) {
+      .cat-card { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .container, .header-inner { padding-left: 16px; padding-right: 16px; }
+      .footer-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand">
         <span class="brand-badge">ARC</span>
-        <span>A RAS DE CALLE</span>
+        <span>A Ras de Calle</span>
       </a>
 
       <nav aria-label="Navegación principal">
@@ -251,9 +299,9 @@
           <li><a href="partido.html" class="nav-link">Resultados</a></li>
           <li><a href="estadisticas.html" class="nav-link">Clasificaciones</a></li>
           <li><a href="competiciones.html" class="nav-link active">Categorías</a></li>
-          <li><a href="foro.html" class="nav-link">Foro</a></li>
           <li><a href="equipos.html" class="nav-link">Equipos</a></li>
           <li><a href="noticias.html" class="nav-link">Noticias</a></li>
+          <li><a href="foro.html" class="nav-link">Foro</a></li>
           <li><a href="proyecto.html" class="nav-link">El Proyecto</a></li>
           <li><a href="nosotros.html" class="nav-link">Nosotros</a></li>
           <li><a href="contacto.html" class="nav-link">Contacto</a></li>
@@ -262,74 +310,124 @@
     </div>
   </header>
 
-  <main class="main-container">
-    <section class="page-header-card">
-      <div class="page-kicker">COMPETICIONES</div>
-      <h1 class="page-title">Mapa de Competiciones</h1>
-      <p class="page-subtitle">Estructura completa del fútbol sevillano y andaluz cubierto en A Ras de Calle, desde Tercera Federación hasta el fútbol provincial más cercano.</p>
+  <main id="contenido-principal">
+    <section class="page-head">
+      <div class="container">
+        <div class="page-kicker">Mapa de Competición</div>
+        <h1 class="page-title">Categorías</h1>
+        <p class="page-desc">Las cinco divisiones del fútbol modesto y territorial sevillano que cubrimos jornada a jornada en A Ras de Calle.</p>
+      </div>
     </section>
 
-    <section class="categories-grid" aria-label="Categorías cubiertas">
-      <article class="cat-card">
-        <div>
-          <div class="cat-badge">NACIONAL / RFEF</div>
-          <h2 class="cat-name">Tercera Federación (Grupo 10)</h2>
-          <p class="cat-desc">El puente competitivo entre el fútbol autonómico y la élite nacional con clubes andaluces de referencia.</p>
-        </div>
-        <div class="cat-footer">
-          <a href="estadisticas.html" class="btn-action">Clasificación</a>
-          <a href="equipos.html" class="btn-action">Equipos</a>
-        </div>
-      </article>
+    <div class="container">
+      <section class="cats-stack">
+        <article class="cat-card">
+          <div class="cat-number">01</div>
+          <div class="cat-body">
+            <h2>Tercera Federación · Grupo 10</h2>
+            <p>Representación sevillana en categoría nacional con clubes como Dos Hermanas CF 1971, Real Betis Balompié, C.D. Utrera y U.D. Tomares.</p>
+          </div>
+          <div class="cat-actions">
+            <a href="estadisticas.html" class="btn-small">Clasificación</a>
+            <a href="equipos.html" class="btn-small">Equipos</a>
+          </div>
+        </article>
 
-      <article class="cat-card">
-        <div>
-          <div class="cat-badge">AUTONÓMICA</div>
-          <h2 class="cat-name">División de Honor Andaluza (Grupo 1)</h2>
-          <p class="cat-desc">La élite del fútbol autonómico andaluz occidental luchando por dar el salto a categoría nacional.</p>
-        </div>
-        <div class="cat-footer">
-          <a href="estadisticas.html" class="btn-action">Clasificación</a>
-          <a href="equipos.html" class="btn-action">Equipos</a>
-        </div>
-      </article>
+        <article class="cat-card">
+          <div class="cat-number">02</div>
+          <div class="cat-body">
+            <h2>División de Honor Andaluza · Grupo 1</h2>
+            <p>Máxima categoría autonómica con presencia destacada de C.D. Cabecense, Coria C.F. y Castilleja C.F. en la pelea por los puestos altos.</p>
+          </div>
+          <div class="cat-actions">
+            <a href="estadisticas.html" class="btn-small">Clasificación</a>
+            <a href="equipos.html" class="btn-small">Equipos</a>
+          </div>
+        </article>
 
-      <article class="cat-card">
-        <div>
-          <div class="cat-badge">PROVINCIAL SEVILLA</div>
-          <h2 class="cat-name">Primera Andaluza Sevilla</h2>
-          <p class="cat-desc">Grupo único de máxima exigencia provincial donde cada jornada define el pulso por el ascenso.</p>
-        </div>
-        <div class="cat-footer">
-          <a href="estadisticas.html" class="btn-action">Clasificación</a>
-          <a href="equipos.html" class="btn-action">Equipos</a>
-        </div>
-      </article>
+        <article class="cat-card">
+          <div class="cat-number">03</div>
+          <div class="cat-body">
+            <h2>Primera Andaluza Sevilla · Grupo Único</h2>
+            <p>La élite provincial de Sevilla con U.D. Pilas, A.D. San José, C.D. Mairena, La Barrera C.F., A.D. Mosqueo, C.D. Ventippo y Torreblanca C.F.</p>
+          </div>
+          <div class="cat-actions">
+            <a href="estadisticas.html" class="btn-small">Clasificación</a>
+            <a href="equipos.html" class="btn-small">Equipos</a>
+          </div>
+        </article>
 
-      <article class="cat-card">
-        <div>
-          <div class="cat-badge">PROVINCIAL SEVILLA</div>
-          <h2 class="cat-name">Segunda Andaluza Sevilla (Grupos 1 y 2)</h2>
-          <p class="cat-desc">Emoción dividida en dos grupos con los mejores conjuntos de los municipios y barrios de la provincia.</p>
-        </div>
-        <div class="cat-footer">
-          <a href="estadisticas.html" class="btn-action">Clasificación</a>
-          <a href="equipos.html" class="btn-action">Equipos</a>
-        </div>
-      </article>
+        <article class="cat-card">
+          <div class="cat-number">04</div>
+          <div class="cat-body">
+            <h2>Segunda Andaluza Sevilla · Grupos 1 y 2</h2>
+            <p>Dos grupos de máxima exigencia encabezados por C.D. El Palmar Vereda Real en el Grupo 1 y el invicto Olivarense Atlético en el Grupo 2.</p>
+          </div>
+          <div class="cat-actions">
+            <a href="estadisticas.html" class="btn-small">Clasificación</a>
+            <a href="equipos.html" class="btn-small">Equipos</a>
+          </div>
+        </article>
 
-      <article class="cat-card">
-        <div>
-          <div class="cat-badge">FÚTBOL BASE / LOCAL</div>
-          <h2 class="cat-name">Tercera Andaluza Sevilla (Grupos 1 al 6)</h2>
-          <p class="cat-desc">El alma del fútbol más puro y cercano de Sevilla repartido en 6 grupos llenos de pasión local.</p>
-        </div>
-        <div class="cat-footer">
-          <a href="estadisticas.html" class="btn-action">Clasificación</a>
-          <a href="equipos.html" class="btn-action">Equipos</a>
-        </div>
-      </article>
-    </section>
+        <article class="cat-card">
+          <div class="cat-number">05</div>
+          <div class="cat-body">
+            <h2>Tercera Andaluza Sevilla · Grupos 1 al 6</h2>
+            <p>La base del fútbol de barrio y pueblo de toda la provincia, repartida en seis grupos con líderes como Guadalcanal, Coronil, Tabladilla, Sevilla F.C., Soleá, Santiponce y Mures.</p>
+          </div>
+          <div class="cat-actions">
+            <a href="estadisticas.html" class="btn-small">Clasificación</a>
+            <a href="equipos.html" class="btn-small">Equipos</a>
+          </div>
+        </article>
+      </section>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <span class="brand-badge">ARC</span>
+            <span>A Ras de Calle</span>
+          </a>
+          <p class="footer-desc">El medio del fútbol modesto sevillano. Resultados, clasificaciones y la voz de la afición, jornada a jornada.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Competición</h3>
+          <ul class="footer-links">
+            <li><a href="partido.html">Resultados</a></li>
+            <li><a href="estadisticas.html">Clasificaciones</a></li>
+            <li><a href="competiciones.html">Categorías</a></li>
+            <li><a href="equipos.html">Equipos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Comunidad</h3>
+          <ul class="footer-links">
+            <li><a href="noticias.html">Noticias</a></li>
+            <li><a href="foro.html">Foro</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>A Ras de Calle</h3>
+          <ul class="footer-links">
+            <li><a href="proyecto.html">El Proyecto</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 A Ras de Calle. Todos los derechos reservados.</span>
+        <span>Hecho en Sevilla</span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
