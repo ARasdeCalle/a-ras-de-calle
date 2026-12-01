@@ -202,14 +202,12 @@
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 18px 20px;
-      display: block;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .news-card:hover {
       background-color: var(--bg-card-hover);
       border-color: rgba(223, 162, 21, 0.45);
-      transform: translateY(-1px);
     }
 
     .news-category {
@@ -226,11 +224,26 @@
       margin-bottom: 8px;
     }
 
-    .news-title {
-      font-size: 1.02rem;
+    .news-title-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      font-family: inherit;
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--text-main);
       margin-bottom: 6px;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+      transition: color 0.15s ease;
+    }
+
+    .news-title-btn:hover,
+    .news-title-btn:focus-visible {
+      color: var(--text-gold);
+      outline: none;
     }
 
     .news-excerpt {
@@ -242,6 +255,77 @@
     .news-time {
       font-size: 0.75rem;
       color: var(--text-muted);
+    }
+
+    /* Vista de noticia completa */
+    .article-reader {
+      background-color: var(--bg-card);
+      border: 1px solid rgba(223, 162, 21, 0.4);
+      border-radius: 14px;
+      padding: 26px 28px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .article-reader.open {
+      display: flex;
+    }
+
+    .article-reader-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-back {
+      background-color: var(--bg-input);
+      color: var(--text-gold);
+      border: 1px solid rgba(223, 162, 21, 0.4);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-back:hover {
+      background-color: var(--accent-gold);
+      color: #071324;
+    }
+
+    .article-reader-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .article-reader-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .article-reader-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .article-reader-body p {
+      font-size: 0.95rem;
+      color: #dce6f2;
+      line-height: 1.65;
+    }
+
+    .news-list-wrap.hidden {
+      display: none;
     }
 
     .site-footer {
@@ -314,6 +398,14 @@
       .main-container {
         padding: 20px 14px 48px;
       }
+
+      .article-reader {
+        padding: 20px 18px;
+      }
+
+      .article-reader-title {
+        font-size: 1.25rem;
+      }
     }
 
     @media (max-width: 600px) {
@@ -361,117 +453,131 @@
       <div class="container">
         <div class="page-kicker">Actualidad y Crónicas</div>
         <h1 class="page-title">Noticias</h1>
-        <p class="page-desc">Resumen de la jornada, líderes y movimientos en las categorías del fútbol modesto y regional sevillano.</p>
+        <p class="page-desc">A Ras de Calle, Sevilla juega desde abajo. Pincha en el titular de cualquier noticia para leerla completa.</p>
       </div>
     </section>
 
     <div class="main-container">
-      <h2 class="section-heading">ÚLTIMAS NOTICIAS (15)</h2>
-
-      <article class="news-card">
-        <div class="news-category">TERCERA FEDERACIÓN · GRUPO 10</div>
-        <h3 class="news-title">Dos Hermanas CF 1971 y San Roque de Lepe mandan con 23 puntos</h3>
-        <p class="news-excerpt">Ambos conjuntos encabezan la tabla con 7 victorias, 2 empates y 2 derrotas en 11 partidos disputados.</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+      <article id="articleReader" class="article-reader" aria-live="polite">
+        <div class="article-reader-top">
+          <span id="readerCategory" class="news-category"></span>
+          <button type="button" id="backToListBtn" class="btn-back">← Volver a todas las noticias</button>
+        </div>
+        <h2 id="readerTitle" class="article-reader-title"></h2>
+        <div id="readerMeta" class="article-reader-meta"></div>
+        <div id="readerBody" class="article-reader-body"></div>
       </article>
 
-      <article class="news-card">
-        <div class="news-category">TERCERA FEDERACIÓN · GRUPO 10</div>
-        <h3 class="news-title">Real Betis Balompié (20 pts) y C.D. Utrera (19 pts) presionan arriba</h3>
-        <p class="news-excerpt">El Betis suma 20 puntos en 11 encuentros y el C.D. Utrera alcanza 19 puntos con un partido menos jugado (10).</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
-      </article>
+      <div id="newsListWrap" class="news-list-wrap">
+        <h2 class="section-heading">ÚLTIMAS NOTICIAS (15)</h2>
 
-      <article class="news-card">
-        <div class="news-category">TERCERA FEDERACIÓN · GRUPO 10</div>
-        <h3 class="news-title">U.D. Tomares se mantiene en la zona media-alta con 17 puntos</h3>
-        <p class="news-excerpt">El conjunto de Tomares acumula 5 triunfos, 2 empates y 4 derrotas tras 11 jornadas en el Grupo 10.</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
-      </article>
+        <div id="newsCardsContainer" style="display: flex; flex-direction: column; gap: 14px; margin-top: 12px;">
+          <article class="news-card" data-id="1">
+            <div class="news-category">TERCERA FEDERACIÓN · GRUPO 10</div>
+            <button type="button" class="news-title-btn">Dos Hermanas CF 1971 y San Roque de Lepe mandan con 23 puntos</button>
+            <p class="news-excerpt">Ambos conjuntos encabezan la tabla con 7 victorias, 2 empates y 2 derrotas en 11 partidos disputados.</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
 
-      <article class="news-card">
-        <div class="news-category">DIVISIÓN DE HONOR ANDALUZA · GRUPO 1</div>
-        <h3 class="news-title">Palma del Río Atlético lidera la clasificación con 23 puntos</h3>
-        <p class="news-excerpt">Suma 7 victorias, 2 empates y solo 1 derrota en 10 partidos, por delante de La Palma y Montilla (21 puntos cada uno).</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
-      </article>
+          <article class="news-card" data-id="2">
+            <div class="news-category">TERCERA FEDERACIÓN · GRUPO 10</div>
+            <button type="button" class="news-title-btn">Real Betis Balompié (20 pts) y C.D. Utrera (19 pts) presionan arriba</button>
+            <p class="news-excerpt">El Betis suma 20 puntos en 11 encuentros y el C.D. Utrera alcanza 19 puntos con un partido menos jugado (10).</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
 
-      <article class="news-card">
-        <div class="news-category">DIVISIÓN DE HONOR ANDALUZA · GRUPO 1</div>
-        <h3 class="news-title">C.D. Cabecense (19 pts) y Coria C.F. (18 pts) siguen en la pelea</h3>
-        <p class="news-excerpt">Ambos clubes sevillanos figuran en la parte alta del grupo tras 10 partidos jugados, con Castilleja en 14 puntos.</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
-      </article>
+          <article class="news-card" data-id="3">
+            <div class="news-category">TERCERA FEDERACIÓN · GRUPO 10</div>
+            <button type="button" class="news-title-btn">U.D. Tomares se mantiene en la zona media-alta con 17 puntos</button>
+            <p class="news-excerpt">El conjunto de Tomares acumula 5 triunfos, 2 empates y 4 derrotas tras 11 jornadas en el Grupo 10.</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
 
-      <article class="news-card">
-        <div class="news-category">PRIMERA ANDALUZA SEVILLA · GRUPO ÚNICO</div>
-        <h3 class="news-title">U.D. Pilas encabeza el Grupo Único con 22 puntos en 10 jornadas</h3>
-        <p class="news-excerpt">El líder registra 7 victorias, 1 empate y 2 derrotas, seguido de cerca por A.D. San José, C.D. Mairena y La Barrera C.F. con 21 puntos.</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
-      </article>
+          <article class="news-card" data-id="4">
+            <div class="news-category">DIVISIÓN DE HONOR ANDALUZA · GRUPO 1</div>
+            <button type="button" class="news-title-btn">Palma del Río Atlético lidera la clasificación con 23 puntos</button>
+            <p class="news-excerpt">Suma 7 victorias, 2 empates y solo 1 derrota en 10 partidos, por delante de La Palma y Montilla (21 puntos cada uno).</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
 
-      <article class="news-card">
-        <div class="news-category">PRIMERA ANDALUZA SEVILLA · GRUPO ÚNICO</div>
-        <h3 class="news-title">A.D. Mosqueo (19 pts) y C.D. Ventippo Balompié (18 pts) no pierden comba</h3>
-        <p class="news-excerpt">Los dos equipos completan los puestos más altos tras 10 partidos, con Torreblanca C.F. en 15 puntos.</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
-      </article>
+          <article class="news-card" data-id="5">
+            <div class="news-category">DIVISIÓN DE HONOR ANDALUZA · GRUPO 1</div>
+            <button type="button" class="news-title-btn">C.D. Cabecense (19 pts) y Coria C.F. (18 pts) siguen en la pelea</button>
+            <p class="news-excerpt">Ambos clubes sevillanos figuran en la parte alta del grupo tras 10 partidos jugados, con Castilleja en 14 puntos.</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
 
-      <article class="news-card">
-        <div class="news-category">SEGUNDA ANDALUZA SEVILLA · GRUPO 1</div>
-        <h3 class="news-title">C.D. El Palmar Vereda Real manda con 20 puntos en el Grupo 1</h3>
-        <p class="news-excerpt">A un punto aparecen U.D. Morón C.F., C.D. Los Palacios C.F. y P.D. Rociera (19 puntos), con Calavera C.F. en 18.</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
-      </article>
+          <article class="news-card" data-id="6">
+            <div class="news-category">PRIMERA ANDALUZA SEVILLA · GRUPO ÚNICO</div>
+            <button type="button" class="news-title-btn">U.D. Pilas encabeza el Grupo Único con 22 puntos en 10 jornadas</button>
+            <p class="news-excerpt">El líder registra 7 victorias, 1 empate y 2 derrotas, seguido de cerca por A.D. San José, C.D. Mairena y La Barrera C.F. con 21 puntos.</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
 
-      <article class="news-card">
-        <div class="news-category">SEGUNDA ANDALUZA SEVILLA · GRUPO 2</div>
-        <h3 class="news-title">Olivarense Atlético sigue invicto y lidera el Grupo 2 con 24 puntos</h3>
-        <p class="news-excerpt">Acumula 7 victorias y 3 empates sin derrotas en 10 partidos, por delante de Atco. Algabeño (22 puntos) y C.D. Minas y C.D. Aznalcázar (18).</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
-      </article>
+          <article class="news-card" data-id="7">
+            <div class="news-category">PRIMERA ANDALUZA SEVILLA · GRUPO ÚNICO</div>
+            <button type="button" class="news-title-btn">A.D. Mosqueo (19 pts) y C.D. Ventippo Balompié (18 pts) no pierden comba</button>
+            <p class="news-excerpt">Los dos equipos completan los puestos más altos tras 10 partidos, con Torreblanca C.F. en 15 puntos.</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
 
-      <article class="news-card">
-        <div class="news-category">TERCERA ANDALUZA SEVILLA · GRUPO 1</div>
-        <h3 class="news-title">Guadalcanal C.D. lidera sin derrotas el Grupo 1 con 21 puntos</h3>
-        <p class="news-excerpt">Suma 6 triunfos y 3 empates en 9 partidos disputados, superando a C.D. Peñaflor F.S. y Cazalla Sierra (17 puntos).</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
-      </article>
+          <article class="news-card" data-id="8">
+            <div class="news-category">SEGUNDA ANDALUZA SEVILLA · GRUPO 1</div>
+            <button type="button" class="news-title-btn">C.D. El Palmar Vereda Real manda con 20 puntos en el Grupo 1</button>
+            <p class="news-excerpt">A un punto aparecen U.D. Morón C.F., C.D. Los Palacios C.F. y P.D. Rociera (19 puntos), con Calavera C.F. en 18.</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
 
-      <article class="news-card">
-        <div class="news-category">TERCERA ANDALUZA SEVILLA · GRUPO 2</div>
-        <h3 class="news-title">C.D. Coronil (19 pts) y Badalotosa C.F. (18 pts) marcan el ritmo del Grupo 2</h3>
-        <p class="news-excerpt">El líder suma 6 victorias, 1 empate y 1 derrota en 8 partidos, con Peña Bética Alcalá tercera con 14 puntos.</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
-      </article>
+          <article class="news-card" data-id="9">
+            <div class="news-category">SEGUNDA ANDALUZA SEVILLA · GRUPO 2</div>
+            <button type="button" class="news-title-btn">Olivarense Atlético sigue invicto y lidera el Grupo 2 con 24 puntos</button>
+            <p class="news-excerpt">Acumula 7 victorias y 3 empates sin derrotas en 10 partidos, por delante de Atco. Algabeño (22 puntos) y C.D. Minas y C.D. Aznalcázar (18).</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
 
-      <article class="news-card">
-        <div class="news-category">TERCERA ANDALUZA SEVILLA · GRUPO 3</div>
-        <h3 class="news-title">C.D. Tabladilla comanda el Grupo 3 con 20 puntos en 9 encuentros</h3>
-        <p class="news-excerpt">Cuervo Deportivo y C.D. Miguel de Unamuno marchan justo detrás con 19 puntos, seguidos de C.D. Doctor Fleming con 17.</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
-      </article>
+          <article class="news-card" data-id="10">
+            <div class="news-category">TERCERA ANDALUZA SEVILLA · GRUPO 1</div>
+            <button type="button" class="news-title-btn">Guadalcanal C.D. lidera sin derrotas el Grupo 1 con 21 puntos</button>
+            <p class="news-excerpt">Suma 6 triunfos y 3 empates en 9 partidos disputados, superando a C.D. Peñaflor F.S. y Cazalla Sierra (17 puntos).</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
 
-      <article class="news-card">
-        <div class="news-category">TERCERA ANDALUZA SEVILLA · GRUPO 4</div>
-        <h3 class="news-title">Pleno de triunfos para Sevilla F.C. (27 puntos en 9 partidos)</h3>
-        <p class="news-excerpt">Lidera con autoridad el Grupo 4 tras ganar sus 9 encuentros disputados, con Triaca F.C. segundo con 18 puntos.</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
-      </article>
+          <article class="news-card" data-id="11">
+            <div class="news-category">TERCERA ANDALUZA SEVILLA · GRUPO 2</div>
+            <button type="button" class="news-title-btn">C.D. Coronil (19 pts) y Badalotosa C.F. (18 pts) marcan el ritmo del Grupo 2</button>
+            <p class="news-excerpt">El líder suma 6 victorias, 1 empate y 1 derrota en 8 partidos, con Peña Bética Alcalá tercera con 14 puntos.</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
 
-      <article class="news-card">
-        <div class="news-category">TERCERA ANDALUZA SEVILLA · GRUPO 5</div>
-        <h3 class="news-title">U.D. Soleá y C.D. Santiponce empatan en lo alto con 24 puntos</h3>
-        <p class="news-excerpt">Ambos equipos suman 8 victorias en 8 partidos jugados en el Grupo 5, con Guillena C.F. tercero con 22 puntos en 9 encuentros.</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
-      </article>
+          <article class="news-card" data-id="12">
+            <div class="news-category">TERCERA ANDALUZA SEVILLA · GRUPO 3</div>
+            <button type="button" class="news-title-btn">C.D. Tabladilla comanda el Grupo 3 con 20 puntos en 9 encuentros</button>
+            <p class="news-excerpt">Cuervo Deportivo y C.D. Miguel de Unamuno marchan justo detrás con 19 puntos, seguidos de C.D. Doctor Fleming con 17.</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
 
-      <article class="news-card">
-        <div class="news-category">TERCERA ANDALUZA SEVILLA · GRUPO 6</div>
-        <h3 class="news-title">Mures C.F. lidera el Grupo 6 con 8 victorias en 8 partidos (24 puntos)</h3>
-        <p class="news-excerpt">El líder mantiene el pleno de triunfos tras 8 jornadas, seguido por Huevar C.F. y C.D. Salteras con 16 puntos en 9 partidos.</p>
-        <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
-      </article>
+          <article class="news-card" data-id="13">
+            <div class="news-category">TERCERA ANDALUZA SEVILLA · GRUPO 4</div>
+            <button type="button" class="news-title-btn">Pleno de triunfos para Sevilla F.C. (27 puntos en 9 partidos)</button>
+            <p class="news-excerpt">Lidera con autoridad el Grupo 4 tras ganar sus 9 encuentros disputados, con Triaca F.C. segundo con 18 puntos.</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
+
+          <article class="news-card" data-id="14">
+            <div class="news-category">TERCERA ANDALUZA SEVILLA · GRUPO 5</div>
+            <button type="button" class="news-title-btn">U.D. Soleá y C.D. Santiponce empatan en lo alto con 24 puntos</button>
+            <p class="news-excerpt">Ambos equipos suman 8 victorias en 8 partidos jugados en el Grupo 5, con Guillena C.F. tercero con 22 puntos en 9 encuentros.</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
+
+          <article class="news-card" data-id="15">
+            <div class="news-category">TERCERA ANDALUZA SEVILLA · GRUPO 6</div>
+            <button type="button" class="news-title-btn">Mures C.F. lidera el Grupo 6 con 8 victorias en 8 partidos (24 puntos)</button>
+            <p class="news-excerpt">El líder mantiene el pleno de triunfos tras 8 jornadas, seguido por Huevar C.F. y C.D. Salteras con 16 puntos en 9 partidos.</p>
+            <div class="news-time">Datos al 17 Nov 2026 · Clasificaciones</div>
+          </article>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -483,7 +589,7 @@
             <span class="brand-badge">ARC</span>
             <span>A Ras de Calle</span>
           </a>
-          <p class="footer-desc">El medio del fútbol modesto sevillano. Resultados, clasificaciones y la voz de la afición, jornada a jornada.</p>
+          <p class="footer-desc">A Ras de Calle, Sevilla juega desde abajo. Resultados, clasificaciones y la voz de la afición, jornada a jornada.</p>
         </div>
 
         <div class="footer-col">
@@ -520,5 +626,126 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    const fullArticles = {
+      "1": [
+        "Dos Hermanas CF 1971 y San Roque de Lepe comparten el liderato del Grupo 10 de Tercera Federación tras once jornadas muy disputadas en las que ambos han alcanzado los 23 puntos.",
+        "Los dos equipos presentan exactamente el mismo balance en la tabla: 7 victorias, 2 empates y 2 derrotas en 11 partidos jugados, marcando el ritmo de la competición desde las primeras fechas.",
+        "La igualdad en la zona alta obliga a no bajar el ritmo en cada salida ni en casa, donde cualquier tropiezo puede alterar el orden de los primeros puestos en las próximas jornadas."
+      ],
+      "2": [
+        "Por detrás del liderato, Real Betis Balompié y C.D. Utrera mantienen la presión en la parte alta del Grupo 10 de Tercera Federación.",
+        "El Betis suma 20 puntos en 11 encuentros disputados, mientras que el C.D. Utrera alcanza los 19 puntos con un partido menos jugado (10), lo que le deja margen para recortar distancia.",
+        "Con estos registros, la pelea por los puestos altos sigue completamente abierta y promete jornadas de máxima exigencia en el grupo."
+      ],
+      "3": [
+        "La U.D. Tomares se sostiene en la zona media-alta del Grupo 10 de Tercera Federación con 17 puntos tras completar 11 jornadas.",
+        "El conjunto tomareño acumula 5 triunfos, 2 empates y 4 derrotas, un balance que le permite mantenerse competitivo y cerca de los puestos de arriba.",
+        "La regularidad en los partidos directos será clave para que el equipo siga mirando hacia la zona noble de la tabla."
+      ],
+      "4": [
+        "Palma del Río Atlético encabeza el Grupo 1 de División de Honor Andaluza con 23 puntos en 10 partidos disputados.",
+        "El líder suma 7 victorias, 2 empates y solo 1 derrota, aventajando en dos puntos a La Palma y Montilla, que marchan empatados a 21 puntos con 11 encuentros jugados.",
+        "El inicio de temporada está dejando una lucha muy cerrada en la cabecera de este grupo de División de Honor."
+      ],
+      "5": [
+        "C.D. Cabecense y Coria C.F. continúan en la pelea en el Grupo 1 de División de Honor Andaluza tras 10 partidos disputados.",
+        "El Cabecense alcanza los 19 puntos y el Coria C.F. suma 18 puntos, situándose ambos clubes sevillanos en la parte alta de la clasificación.",
+        "Más atrás, Castilleja figura con 14 puntos en 11 encuentros, dentro de un grupo con mucha igualdad en cada jornada."
+      ],
+      "6": [
+        "La U.D. Pilas manda en el Grupo Único de Primera Andaluza Sevilla con 22 puntos tras 10 jornadas disputadas.",
+        "El conjunto de Pilas registra 7 victorias, 1 empate y 2 derrotas, manteniendo una mínima ventaja sobre un grupo perseguidor muy compacto.",
+        "A.D. San José, C.D. Mairena y La Barrera C.F. le siguen de cerca con 21 puntos cada uno tras diez partidos."
+      ],
+      "7": [
+        "A.D. Mosqueo y C.D. Ventippo Balompié siguen sin perder comba en los puestos altos del Grupo Único de Primera Andaluza Sevilla.",
+        "A.D. Mosqueo suma 19 puntos y C.D. Ventippo Balompié alcanza los 18 puntos tras 10 partidos jugados, con Torreblanca C.F. en 15 puntos.",
+        "La zona alta del Grupo Único presenta una distancia corta entre varios aspirantes, haciendo cada punto decisivo."
+      ],
+      "8": [
+        "C.D. El Palmar Vereda Real lidera el Grupo 1 de Segunda Andaluza Sevilla con 20 puntos tras 10 jornadas.",
+        "A solo un punto de distancia aparecen U.D. Morón C.F., C.D. Los Palacios C.F. y P.D. Rociera, todos con 19 puntos, mientras que Calavera C.F. suma 18.",
+        "La parte alta del Grupo 1 se mantiene muy apretada y cualquier resultado del fin de semana puede mover varias posiciones."
+      ],
+      "9": [
+        "Olivarense Atlético sigue invicto al frente del Grupo 2 de Segunda Andaluza Sevilla con 24 puntos en 10 partidos.",
+        "El líder acumula 7 victorias y 3 empates sin conocer la derrota, situándose por delante de Atco. Algabeño (22 puntos) y de C.D. Minas y C.D. Aznalcázar (18 puntos cada uno).",
+        "Su solidez defensiva y regularidad le permiten sostener la primera plaza en una categoría siempre exigente."
+      ],
+      "10": [
+        "Guadalcanal C.D. lidera sin derrotas el Grupo 1 de Tercera Andaluza Sevilla con 21 puntos en 9 partidos disputados.",
+        "El equipo suma 6 triunfos y 3 empates, superando a C.D. Peñaflor F.S. y Cazalla Sierra, que marchan a continuación con 17 puntos.",
+        "La imbatibilidad de Guadalcanal marca la pauta en este primer grupo de Tercera Andaluza."
+      ],
+      "11": [
+        "C.D. Coronil y Badalotosa C.F. llevan la iniciativa en el Grupo 2 de Tercera Andaluza Sevilla.",
+        "C.D. Coronil lidera con 19 puntos (6 victorias, 1 empate y 1 derrota en 8 partidos), seguido por Badalotosa C.F. con 18 puntos en 7 encuentros y Peña Bética Alcalá tercera con 14.",
+        "Con partidos pendientes por disputarse en la zona alta, la clasificación del grupo puede ajustarse en las próximas fechas."
+      ],
+      "12": [
+        "C.D. Tabladilla comanda el Grupo 3 de Tercera Andaluza Sevilla con 20 puntos tras 9 encuentros disputados.",
+        "Justo por detrás marchan Cuervo Deportivo y C.D. Miguel de Unamuno con 19 puntos, seguidos de cerca por C.D. Doctor Fleming con 17 puntos.",
+        "La igualdad en los cuatro primeros puestos mantiene la emoción en cada jornada del Grupo 3."
+      ],
+      "13": [
+        "El Sevilla F.C. firma un pleno de triunfos en el Grupo 4 de Tercera Andaluza Sevilla con 27 puntos en 9 partidos jugados.",
+        "El líder ha ganado los 9 encuentros disputados hasta la fecha, aventajando a Triaca F.C., segundo clasificado con 18 puntos.",
+        "El ritmo impuesto en la cabeza de la tabla convierte cada jornada del Grupo 4 en una prueba de fuego para sus perseguidores."
+      ],
+      "14": [
+        "U.D. Soleá y C.D. Santiponce comparten la primera plaza del Grupo 5 de Tercera Andaluza Sevilla con 24 puntos.",
+        "Ambos conjuntos suman 8 victorias en 8 partidos jugados, por delante de Guillena C.F., tercero con 22 puntos en 9 encuentros.",
+        "La pelea entre estos tres equipos mantiene en lo más alto el interés del Grupo 5."
+      ],
+      "15": [
+        "Mures C.F. lidera el Grupo 6 de Tercera Andaluza Sevilla con 24 puntos tras ganar sus 8 partidos disputados.",
+        "El conjunto mantiene el pleno de victorias tras ocho jornadas, por delante de Huevar C.F. y C.D. Salteras, que suman 16 puntos en 9 partidos.",
+        "Su arranque de temporada lo sitúa como referencia en este sexto grupo de Tercera Andaluza."
+      ]
+    };
+
+    const reader = document.getElementById("articleReader");
+    const listWrap = document.getElementById("newsListWrap");
+    const backBtn = document.getElementById("backToListBtn");
+    const readerCategory = document.getElementById("readerCategory");
+    const readerTitle = document.getElementById("readerTitle");
+    const readerMeta = document.getElementById("readerMeta");
+    const readerBody = document.getElementById("readerBody");
+
+    function openArticle(card) {
+      const id = card.getAttribute("data-id");
+      const category = card.querySelector(".news-category").textContent.trim();
+      const title = card.querySelector(".news-title-btn").textContent.trim();
+      const excerpt = card.querySelector(".news-excerpt").textContent.trim();
+      const time = card.querySelector(".news-time").textContent.trim();
+      const paragraphs = fullArticles[id] || [excerpt];
+
+      readerCategory.textContent = category;
+      readerTitle.textContent = title;
+      readerMeta.textContent = time;
+      readerBody.innerHTML = paragraphs.map((p) => `<p>${p}</p>`).join("");
+
+      listWrap.classList.add("hidden");
+      reader.classList.add("open");
+      reader.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function closeArticle() {
+      reader.classList.remove("open");
+      listWrap.classList.remove("hidden");
+      listWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.querySelectorAll(".news-title-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".news-card");
+        if (card) openArticle(card);
+      });
+    });
+
+    backBtn.addEventListener("click", closeArticle);
+  </script>
 </body>
 </html>
