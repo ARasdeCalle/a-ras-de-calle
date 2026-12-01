@@ -262,7 +262,7 @@
       background-color: var(--bg-card);
       border: 1px solid rgba(223, 162, 21, 0.4);
       border-radius: 14px;
-      padding: 26px 28px;
+      padding: 28px 30px;
       display: none;
       flex-direction: column;
       gap: 14px;
@@ -299,7 +299,7 @@
     }
 
     .article-reader-title {
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 900;
       line-height: 1.25;
       color: var(--text-main);
@@ -308,20 +308,27 @@
     .article-reader-meta {
       font-size: 0.8rem;
       color: var(--text-muted);
-      padding-bottom: 12px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .article-reader-body {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .article-reader-body h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text-gold);
+      margin-top: 4px;
     }
 
     .article-reader-body p {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       color: #dce6f2;
-      line-height: 1.65;
+      line-height: 1.72;
     }
 
     .news-list-wrap.hidden {
@@ -404,7 +411,7 @@
       }
 
       .article-reader-title {
-        font-size: 1.25rem;
+        font-size: 1.28rem;
       }
     }
 
@@ -453,7 +460,7 @@
       <div class="container">
         <div class="page-kicker">Actualidad y Crónicas</div>
         <h1 class="page-title">Noticias</h1>
-        <p class="page-desc">A Ras de Calle, Sevilla juega desde abajo. Pincha en el titular de cualquier noticia para leerla completa.</p>
+        <p class="page-desc">A Ras de Calle, Sevilla juega desde abajo. Pincha en el titular de cualquier noticia para leer la crónica completa.</p>
       </div>
     </section>
 
@@ -629,81 +636,381 @@
 
   <script>
     const fullArticles = {
-      "1": [
-        "Dos Hermanas CF 1971 y San Roque de Lepe comparten el liderato del Grupo 10 de Tercera Federación tras once jornadas muy disputadas en las que ambos han alcanzado los 23 puntos.",
-        "Los dos equipos presentan exactamente el mismo balance en la tabla: 7 victorias, 2 empates y 2 derrotas en 11 partidos jugados, marcando el ritmo de la competición desde las primeras fechas.",
-        "La igualdad en la zona alta obliga a no bajar el ritmo en cada salida ni en casa, donde cualquier tropiezo puede alterar el orden de los primeros puestos en las próximas jornadas."
-      ],
-      "2": [
-        "Por detrás del liderato, Real Betis Balompié y C.D. Utrera mantienen la presión en la parte alta del Grupo 10 de Tercera Federación.",
-        "El Betis suma 20 puntos en 11 encuentros disputados, mientras que el C.D. Utrera alcanza los 19 puntos con un partido menos jugado (10), lo que le deja margen para recortar distancia.",
-        "Con estos registros, la pelea por los puestos altos sigue completamente abierta y promete jornadas de máxima exigencia en el grupo."
-      ],
-      "3": [
-        "La U.D. Tomares se sostiene en la zona media-alta del Grupo 10 de Tercera Federación con 17 puntos tras completar 11 jornadas.",
-        "El conjunto tomareño acumula 5 triunfos, 2 empates y 4 derrotas, un balance que le permite mantenerse competitivo y cerca de los puestos de arriba.",
-        "La regularidad en los partidos directos será clave para que el equipo siga mirando hacia la zona noble de la tabla."
-      ],
-      "4": [
-        "Palma del Río Atlético encabeza el Grupo 1 de División de Honor Andaluza con 23 puntos en 10 partidos disputados.",
-        "El líder suma 7 victorias, 2 empates y solo 1 derrota, aventajando en dos puntos a La Palma y Montilla, que marchan empatados a 21 puntos con 11 encuentros jugados.",
-        "El inicio de temporada está dejando una lucha muy cerrada en la cabecera de este grupo de División de Honor."
-      ],
-      "5": [
-        "C.D. Cabecense y Coria C.F. continúan en la pelea en el Grupo 1 de División de Honor Andaluza tras 10 partidos disputados.",
-        "El Cabecense alcanza los 19 puntos y el Coria C.F. suma 18 puntos, situándose ambos clubes sevillanos en la parte alta de la clasificación.",
-        "Más atrás, Castilleja figura con 14 puntos en 11 encuentros, dentro de un grupo con mucha igualdad en cada jornada."
-      ],
-      "6": [
-        "La U.D. Pilas manda en el Grupo Único de Primera Andaluza Sevilla con 22 puntos tras 10 jornadas disputadas.",
-        "El conjunto de Pilas registra 7 victorias, 1 empate y 2 derrotas, manteniendo una mínima ventaja sobre un grupo perseguidor muy compacto.",
-        "A.D. San José, C.D. Mairena y La Barrera C.F. le siguen de cerca con 21 puntos cada uno tras diez partidos."
-      ],
-      "7": [
-        "A.D. Mosqueo y C.D. Ventippo Balompié siguen sin perder comba en los puestos altos del Grupo Único de Primera Andaluza Sevilla.",
-        "A.D. Mosqueo suma 19 puntos y C.D. Ventippo Balompié alcanza los 18 puntos tras 10 partidos jugados, con Torreblanca C.F. en 15 puntos.",
-        "La zona alta del Grupo Único presenta una distancia corta entre varios aspirantes, haciendo cada punto decisivo."
-      ],
-      "8": [
-        "C.D. El Palmar Vereda Real lidera el Grupo 1 de Segunda Andaluza Sevilla con 20 puntos tras 10 jornadas.",
-        "A solo un punto de distancia aparecen U.D. Morón C.F., C.D. Los Palacios C.F. y P.D. Rociera, todos con 19 puntos, mientras que Calavera C.F. suma 18.",
-        "La parte alta del Grupo 1 se mantiene muy apretada y cualquier resultado del fin de semana puede mover varias posiciones."
-      ],
-      "9": [
-        "Olivarense Atlético sigue invicto al frente del Grupo 2 de Segunda Andaluza Sevilla con 24 puntos en 10 partidos.",
-        "El líder acumula 7 victorias y 3 empates sin conocer la derrota, situándose por delante de Atco. Algabeño (22 puntos) y de C.D. Minas y C.D. Aznalcázar (18 puntos cada uno).",
-        "Su solidez defensiva y regularidad le permiten sostener la primera plaza en una categoría siempre exigente."
-      ],
-      "10": [
-        "Guadalcanal C.D. lidera sin derrotas el Grupo 1 de Tercera Andaluza Sevilla con 21 puntos en 9 partidos disputados.",
-        "El equipo suma 6 triunfos y 3 empates, superando a C.D. Peñaflor F.S. y Cazalla Sierra, que marchan a continuación con 17 puntos.",
-        "La imbatibilidad de Guadalcanal marca la pauta en este primer grupo de Tercera Andaluza."
-      ],
-      "11": [
-        "C.D. Coronil y Badalotosa C.F. llevan la iniciativa en el Grupo 2 de Tercera Andaluza Sevilla.",
-        "C.D. Coronil lidera con 19 puntos (6 victorias, 1 empate y 1 derrota en 8 partidos), seguido por Badalotosa C.F. con 18 puntos en 7 encuentros y Peña Bética Alcalá tercera con 14.",
-        "Con partidos pendientes por disputarse en la zona alta, la clasificación del grupo puede ajustarse en las próximas fechas."
-      ],
-      "12": [
-        "C.D. Tabladilla comanda el Grupo 3 de Tercera Andaluza Sevilla con 20 puntos tras 9 encuentros disputados.",
-        "Justo por detrás marchan Cuervo Deportivo y C.D. Miguel de Unamuno con 19 puntos, seguidos de cerca por C.D. Doctor Fleming con 17 puntos.",
-        "La igualdad en los cuatro primeros puestos mantiene la emoción en cada jornada del Grupo 3."
-      ],
-      "13": [
-        "El Sevilla F.C. firma un pleno de triunfos en el Grupo 4 de Tercera Andaluza Sevilla con 27 puntos en 9 partidos jugados.",
-        "El líder ha ganado los 9 encuentros disputados hasta la fecha, aventajando a Triaca F.C., segundo clasificado con 18 puntos.",
-        "El ritmo impuesto en la cabeza de la tabla convierte cada jornada del Grupo 4 en una prueba de fuego para sus perseguidores."
-      ],
-      "14": [
-        "U.D. Soleá y C.D. Santiponce comparten la primera plaza del Grupo 5 de Tercera Andaluza Sevilla con 24 puntos.",
-        "Ambos conjuntos suman 8 victorias en 8 partidos jugados, por delante de Guillena C.F., tercero con 22 puntos en 9 encuentros.",
-        "La pelea entre estos tres equipos mantiene en lo más alto el interés del Grupo 5."
-      ],
-      "15": [
-        "Mures C.F. lidera el Grupo 6 de Tercera Andaluza Sevilla con 24 puntos tras ganar sus 8 partidos disputados.",
-        "El conjunto mantiene el pleno de victorias tras ocho jornadas, por delante de Huevar C.F. y C.D. Salteras, que suman 16 puntos en 9 partidos.",
-        "Su arranque de temporada lo sitúa como referencia en este sexto grupo de Tercera Andaluza."
-      ]
+      "1": {
+        sections: [
+          {
+            heading: "Un liderato compartido con máxima igualdad",
+            paragraphs: [
+              "Dos Hermanas CF 1971 y San Roque de Lepe protagonizan uno de los arranques más sólidos del Grupo 10 de Tercera Federación tras disputarse once jornadas de campeonato. Ambos conjuntos marchan igualados en lo más alto de la clasificación con 23 puntos, fruto de una regularidad que les ha permitido responder tanto en los escenarios más exigentes como ante su afición.",
+              "El balance estadístico de los dos colíderes refleja un guion muy parecido: 7 victorias, 2 empates y 2 derrotas en 11 partidos. Es una puntuación que premia la capacidad para no dejar escapar puntos en partidos cerrados y para sumar con frecuencia cuando el encuentro se pone cuesta arriba."
+            ]
+          },
+          {
+            heading: "Lo que exige sostenerse arriba en el Grupo 10",
+            paragraphs: [
+              "En una categoría tan física y disputada como la Tercera Federación, compartir la primera plaza a estas alturas de la temporada implica convivir cada fin de semana con duelos de alto voltaje táctico. Los pequeños detalles —la eficacia en las áreas, la gestión de los minutos finales y la profundidad de banquillo— marcan la diferencia entre sumar de tres o conformarse con un reparto de puntos.",
+              "Tanto Dos Hermanas CF 1971 como San Roque de Lepe saben que la ventaja sobre sus perseguidores es corta y que el margen de error es reducido. Cada jornada funciona como una prueba de madurez para comprobar quién mantiene la frescura competitiva y la concentración durante los noventa minutos."
+            ]
+          },
+          {
+            heading: "Mirada a las próximas jornadas",
+            paragraphs: [
+              "Con once fechas ya en el zurrón, la competición entra en un tramo donde las dinámicas empiezan a pesar tanto como las individualidades. Defender el liderato exige sostener la intensidad competitiva sin perder el orden que ha llevado a ambos equipos a lo más alto de la tabla.",
+              "La afición sigue de cerca cada movimiento en la clasificación sabiendo que cualquier tropiezo de los líderes será aprovechado por quienes vienen apretando desde atrás en el Grupo 10."
+            ]
+          }
+        ]
+      },
+      "2": {
+        sections: [
+          {
+            heading: "Persecución directa en la zona noble",
+            paragraphs: [
+              "Justo por detrás de los colíderes, el Real Betis Balompié y el C.D. Utrera mantienen viva la lucha por los puestos de vanguardia en el Grupo 10 de Tercera Federación. Ambos conjuntos se encuentran en disposición de pelear cada jornada por escalar posiciones y no perder de vista la cabeza de la tabla.",
+              "El Real Betis Balompié suma 20 puntos tras 11 encuentros disputados, un registro que lo sitúa a un solo partido de distancia del liderato. Por su parte, el C.D. Utrera acumula 19 puntos con un partido menos jugado (10), un factor que aporta un plus de lectura a su posición actual."
+            ]
+          },
+          {
+            heading: "El valor del partido pendiente y la regularidad",
+            paragraphs: [
+              "Disponer de un encuentro menos disputado en la clasificación otorga al C.D. Utrera la posibilidad de recortar terreno si logra hacer valer ese margen en el calendario. En categorías tan ajustadas, cada punto en juego adquiere un valor doble cuando se pelea por los puestos altos.",
+              "Mientras tanto, el ritmo competitivo del grupo obliga a mantener un nivel constante de rendimiento. Los equipos de la zona alta no dan tregua y cualquier racha positiva consecutiva puede catapultar a un aspirante hacia los primeros puestos."
+            ]
+          },
+          {
+            heading: "Un tramo de temporada clave",
+            paragraphs: [
+              "La pelea en la parte superior del Grupo 10 promete emoción en cada jornada, con enfrentamientos directos y salidas complicadas que pondrán a prueba la regularidad de Betis y Utrera.",
+              "A Ras de Calle seguirá jornada a jornada la evolución de ambos conjuntos y el impacto que cada resultado tenga en la zona alta de la clasificación."
+            ]
+          }
+        ]
+      },
+      "3": {
+        sections: [
+          {
+            heading: "Estabilidad en la zona media-alta",
+            paragraphs: [
+              "La U.D. Tomares se mantiene firme en la zona media-alta de la clasificación del Grupo 10 de Tercera Federación tras completar las primeras once jornadas. El conjunto tomareño ha construido una base competitiva que le permite mantenerse cerca de los puestos de arriba y lejos de apuros.",
+              "Con 17 puntos en su casillero, el equipo acumula 5 triunfos, 2 empates y 4 derrotas en 11 partidos. Un balance equilibrado que muestra a un bloque capaz de competir de tú a tú en la categoría."
+            ]
+          },
+          {
+            heading: "Claves del rendimiento del conjunto de Tomares",
+            paragraphs: [
+              "Para consolidarse en esta franja de la tabla, la regularidad en los encuentros disputados en casa y la capacidad para puntuar fuera resultan determinantes. En un grupo exigente, sumar con continuidad ayuda a sostener la confianza del vestuario y a mantener aspiraciones abiertas.",
+              "Los empates y las victorias logradas hasta el momento reflejan un equipo trabajado, que sabe adaptarse a distintos escenarios de partido y que busca dar un paso más en su línea de juego."
+            ]
+          },
+          {
+            heading: "Lo que viene por delante",
+            paragraphs: [
+              "A medida que avanza el campeonato, cada jornada ofrece una oportunidad para encadenar resultados positivos y acercarse aún más a los puestos nobles del Grupo 10.",
+              "La U.D. Tomares afronta los siguientes compromisos con el objetivo de seguir sumando y afianzando su presencia en la parte alta."
+            ]
+          }
+        ]
+      },
+      "4": {
+        sections: [
+          {
+            heading: "Palma del Río Atlético marca el paso",
+            paragraphs: [
+              "Palma del Río Atlético lidera con autoridad el Grupo 1 de División de Honor Andaluza tras diez partidos disputados, sumando 23 puntos que lo colocan en lo más alto de la tabla. El conjunto ha mostrado solidez y eficacia para hacerse fuerte en una categoría muy disputada.",
+              "Su hoja de servicios refleja 7 victorias, 2 empates y únicamente 1 derrota en 10 encuentros, un balance que respalda su condición de líder y que le permite manejar una pequeña renta en la cabecera."
+            ]
+          },
+          {
+            heading: "La Palma y Montilla siguen el ritmo de cerca",
+            paragraphs: [
+              "Pese al buen paso del líder, la pelea por la primera plaza no está ni mucho menos decidida. La Palma y Montilla marchan justo detrás con 21 puntos cada uno tras 11 partidos jugados, manteniéndose a tiro de piedra.",
+              "La cercanía en la puntuación obliga al Palma del Río Atlético a no relajarse, ya que cualquier tropiezo podría permitir a sus perseguidores igualar o superar su registro en la clasificación."
+            ]
+          },
+          {
+            heading: "Una lucha abierta en División de Honor",
+            paragraphs: [
+              "El Grupo 1 de División de Honor está ofreciendo jornadas intensas en las que cada punto cuenta para definir quién manda en la parte alta.",
+              "Con el calendario avanzando, la consistencia de estos tres conjuntos será uno de los grandes focos de atención de la categoría."
+            ]
+          }
+        ]
+      },
+      "5": {
+        sections: [
+          {
+            heading: "Presencia sevillana en los puestos altos",
+            paragraphs: [
+              "C.D. Cabecense y Coria C.F. continúan en la pelea en la parte alta del Grupo 1 de División de Honor Andaluza tras diez partidos disputados. Ambos clubes sevillanos mantienen un rendimiento competitivo que les permite mirar hacia arriba en la tabla.",
+              "El C.D. Cabecense alcanza los 19 puntos y el Coria C.F. suma 18 puntos tras 10 encuentros, situándose muy cerca de los puestos de cabeza. Más atrás, Castilleja figura con 14 puntos en 11 partidos dentro de un grupo muy igualado."
+            ]
+          },
+          {
+            heading: "La exigencia del Grupo 1",
+            paragraphs: [
+              "Competir en División de Honor exige mantener el nivel físico y táctico durante las dos partes de cada partido. En este grupo, las diferencias entre varios equipos son estrechas y las rachas influyen directamente en la clasificación.",
+              "Tanto Cabecense como Coria buscan encadenar buenos resultados para meterse de lleno en la lucha por los primeros puestos y consolidar su posición."
+            ]
+          },
+          {
+            heading: "Próximas citas en el calendario",
+            paragraphs: [
+              "Los próximos encuentros serán claves para medir la capacidad de ambos conjuntos de sostener la presión y sumar puntos vitales antes de que avance el tramo central del curso.",
+              "Desde A Ras de Calle seguiremos muy pendientes de los clubes sevillanos en este Grupo 1 de División de Honor."
+            ]
+          }
+        ]
+      },
+      "6": {
+        sections: [
+          {
+            heading: "U.D. Pilas manda en el Grupo Único",
+            paragraphs: [
+              "La U.D. Pilas encabeza la clasificación del Grupo Único de Primera Andaluza Sevilla con 22 puntos tras diez jornadas disputadas. El conjunto de Pilas ha sabido imponerse en momentos clave para colocarse al frente de una de las categorías más seguidas del fútbol provincial.",
+              "El líder presenta un balance de 7 victorias, 1 empate y 2 derrotas en 10 partidos, un recorrido que demuestra ambición y capacidad para resolver encuentros exigentes."
+            ]
+          },
+          {
+            heading: "Un pelotón perseguidor a un solo punto",
+            paragraphs: [
+              "La ventaja del liderato es mínima, ya que tres equipos acechan justo detrás con 21 puntos tras 10 jornadas: A.D. San José, C.D. Mairena y La Barrera C.F. forman un grupo perseguidor muy sólido y con argumentos para pelear arriba.",
+              "Tener a tres rivales a tan solo un punto convierte cada fin de semana en una batalla de máxima tensión en la parte alta del Grupo Único."
+            ]
+          },
+          {
+            heading: "Máxima igualdad en Primera Andaluza",
+            paragraphs: [
+              "La Primera Andaluza de Sevilla está dejando una clasificación apretada en su zona noble, donde cualquier detalle puede alterar el orden de los primeros puestos.",
+              "La U.D. Pilas defenderá su primera plaza sabiendo que sus perseguidores no conceden tregua."
+            ]
+          }
+        ]
+      },
+      "7": {
+        sections: [
+          {
+            heading: "Mosqueo y Ventippo mantienen el pulso arriba",
+            paragraphs: [
+              "A.D. Mosqueo y C.D. Ventippo Balompié no pierden comba en los puestos más altos del Grupo Único de Primera Andaluza Sevilla tras diez partidos jugados. Ambos conjuntos se mantienen cerca de la cabeza y siguen sumando para no descolgarse de la pelea.",
+              "A.D. Mosqueo alcanza los 19 puntos y C.D. Ventippo Balompié suma 18 puntos en 10 encuentros, mientras que Torreblanca C.F. figura con 15 puntos en la zona alta."
+            ]
+          },
+          {
+            heading: "Consistencia en la categoría provincial",
+            paragraphs: [
+              "En una competición con formato de grupo único, la regularidad a lo largo de las semanas resulta fundamental para mantenerse enganchado a los primeros puestos. Mosqueo y Ventippo han demostrado ser equipos competitivos y difíciles de superar.",
+              "Cada jornada ofrece enfrentamientos en los que sumar puntos fuera de casa o hacer valer el factor campo puede marcar el rumbo a medio plazo."
+            ]
+          },
+          {
+            heading: "Lo que está por venir",
+            paragraphs: [
+              "Con diez jornadas ya disputadas, la distancia respecto a los líderes es asumible si ambos equipos logran encadenar triunfos en las próximas citas.",
+              "Seguiremos de cerca el pulso de estos conjuntos en el Grupo Único de Primera Andaluza."
+            ]
+          }
+        ]
+      },
+      "8": {
+        sections: [
+          {
+            heading: "C.D. El Palmar Vereda Real toma el mando en el Grupo 1",
+            paragraphs: [
+              "C.D. El Palmar Vereda Real lidera la clasificación del Grupo 1 de Segunda Andaluza Sevilla con 20 puntos tras diez jornadas disputadas. El conjunto se coloca al frente de un grupo muy parejo en el que las distancias entre los primeros clasificados son mínimas.",
+              "A tan solo un punto del liderato aparecen tres equipos empatados con 19 puntos: U.D. Morón C.F., C.D. Los Palacios C.F. y P.D. Rociera, seguidos muy de cerca por Calavera C.F. con 18 puntos."
+            ]
+          },
+          {
+            heading: "Una zona alta al rojo vivo",
+            paragraphs: [
+              "Con cinco equipos separados por apenas dos puntos en la parte superior de la tabla, el margen de maniobra en el Grupo 1 es muy estrecho. Cada jornada puede traer cambios en el liderato y en los puestos de persecución.",
+              "La igualdad obliga a mantener una concentración máxima desde el pitido inicial, ya que cualquier despiste se paga caro en una categoría tan competida."
+            ]
+          },
+          {
+            heading: "La emoción del Grupo 1 continúa",
+            paragraphs: [
+              "C.D. El Palmar Vereda Real buscará sostener la primera plaza frente a rivales directos que aprietan desde atrás.",
+              "El fútbol modesto sevillano vuelve a mostrar en este grupo una de sus mayores virtudes: la incertidumbre y la emoción hasta el final."
+            ]
+          }
+        ]
+      },
+      "9": {
+        sections: [
+          {
+            heading: "Olivarense Atlético manda invicto en el Grupo 2",
+            paragraphs: [
+              "Olivarense Atlético sigue invicto al frente del Grupo 2 de Segunda Andaluza Sevilla con 24 puntos en diez partidos disputados. El equipo ha firmado un recorrido muy sólido que le permite liderar la tabla sin haber encajado ninguna derrota hasta el momento.",
+              "Su balance consta de 7 victorias y 3 empates en 10 encuentros, una combinación de triunfos y puntos sumados en días difíciles que sostiene su condición de líder."
+            ]
+          },
+          {
+            heading: "Perseguidores directos en el Grupo 2",
+            paragraphs: [
+              "Por detrás del líder aprieta Atco. Algabeño con 22 puntos, situándose a solo dos puntos de la primera plaza. Más atrás aparecen C.D. Minas y C.D. Aznalcázar con 18 puntos cada uno, tratando de mantenerse en la pelea de arriba.",
+              "Conservar la imbatibilidad es un reto exigente que pone a prueba a Olivarense Atlético en cada salida y en cada partido como local."
+            ]
+          },
+          {
+            heading: "Un liderato bajo presión",
+            paragraphs: [
+              "La cercanía del Atco. Algabeño obliga a Olivarense Atlético a mantener su nivel de exigencia para no ceder la primera posición.",
+              "El Grupo 2 de Segunda Andaluza promete jornadas muy interesantes en las próximas semanas."
+            ]
+          }
+        ]
+      },
+      "10": {
+        sections: [
+          {
+            heading: "Guadalcanal C.D. lidera sin derrotas en el Grupo 1",
+            paragraphs: [
+              "Guadalcanal C.D. encabeza el Grupo 1 de Tercera Andaluza Sevilla con 21 puntos en nueve partidos disputados, manteniendo su casillero de derrotas a cero. El conjunto ha mostrado firmeza y continuidad para situarse al frente del grupo.",
+              "El líder suma 6 triunfos y 3 empates en 9 encuentros, superando en la clasificación a C.D. Peñaflor F.S. y Cazalla Sierra, que marchan a continuación con 17 puntos."
+            ]
+          },
+          {
+            heading: "Ventaja y regularidad en Tercera Andaluza",
+            paragraphs: [
+              "La ventaja de cuatro puntos sobre sus perseguidores más cercanos da a Guadalcanal C.D. un margen valioso, aunque en Tercera Andaluza ningún partido se da por ganado de antemano.",
+              "Mantener la portería controlada y aprovechar las ocasiones en ataque han sido claves para que el equipo siga invicto en estas primeras nueve jornadas."
+            ]
+          },
+          {
+            heading: "Siguiente paso en el calendario",
+            paragraphs: [
+              "Guadalcanal C.D. buscará prolongar su racha sin derrotas en las próximas jornadas del Grupo 1.",
+              "Peñaflor F.S. y Cazalla Sierra intentarán recortar distancias para meter presión en la cabeza."
+            ]
+          }
+        ]
+      },
+      "11": {
+        sections: [
+          {
+            heading: "C.D. Coronil y Badalotosa C.F. marcan el paso en el Grupo 2",
+            paragraphs: [
+              "C.D. Coronil y Badalotosa C.F. lideran el ritmo en la parte alta del Grupo 2 de Tercera Andaluza Sevilla en un arranque de competición muy disputado. Ambos conjuntos se encuentran en las primeras posiciones de la tabla.",
+              "C.D. Coronil comanda con 19 puntos tras 8 partidos jugados (6 victorias, 1 empate y 1 derrota), seguido por Badalotosa C.F. con 18 puntos en 7 encuentros y por Peña Bética Alcalá tercera con 14 puntos."
+            ]
+          },
+          {
+            heading: "El factor de los partidos jugados",
+            paragraphs: [
+              "Al haber equipos con distinto número de encuentros disputados en la zona alta, la clasificación real puede ajustarse a medida que se completen los partidos pendientes.",
+              "Tanto Coronil como Badalotosa han demostrado pegada y regularidad para situarse arriba desde las primeras semanas."
+            ]
+          },
+          {
+            heading: "Duelos directos y ritmo de competición",
+            paragraphs: [
+              "La pelea en el Grupo 2 continuará muy viva en las próximas jornadas, con varios equipos aspirando a consolidarse en los puestos de cabeza.",
+              "A Ras de Calle seguirá reflejando cada jornada de este grupo de Tercera Andaluza."
+            ]
+          }
+        ]
+      },
+      "12": {
+        sections: [
+          {
+            heading: "C.D. Tabladilla comanda el Grupo 3",
+            paragraphs: [
+              "C.D. Tabladilla lidera la clasificación del Grupo 3 de Tercera Andaluza Sevilla con 20 puntos tras nueve encuentros disputados. El conjunto ha logrado hacerse con la primera plaza en una categoría donde la igualdad es constante.",
+              "Justo por detrás marchan Cuervo Deportivo y C.D. Miguel de Unamuno con 19 puntos, seguidos muy de cerca por C.D. Doctor Fleming con 17 puntos."
+            ]
+          },
+          {
+            heading: "Máxima paridad en los cuatro primeros puestos",
+            paragraphs: [
+              "Con apenas tres puntos de diferencia entre el primero y el cuarto clasificado, el Grupo 3 presenta una lucha muy abierta en su zona alta. Cada resultado de la jornada puede alterar las posiciones de cabeza.",
+              "C.D. Tabladilla necesita mantener su solidez y concentración para defender el liderato ante rivales que aprietan a un solo punto de distancia."
+            ]
+          },
+          {
+            heading: "Lo que viene en el Grupo 3",
+            paragraphs: [
+              "Los próximos partidos pondrán a prueba la regularidad de estos cuatro conjuntos en la pelea por mandar en el grupo.",
+              "Seguiremos informando de cada jornada en el fútbol territorial sevillano."
+            ]
+          }
+        ]
+      },
+      "13": {
+        sections: [
+          {
+            heading: "Pleno de victorias para Sevilla F.C. en el Grupo 4",
+            paragraphs: [
+              "El Sevilla F.C. lidera con autoridad el Grupo 4 de Tercera Andaluza Sevilla tras firmar un pleno de triunfos en las nueve jornadas disputadas hasta la fecha. El conjunto suma 27 puntos de 27 posibles, un registro impecable.",
+              "Ganar los 9 partidos jugados refleja un dominio sostenido tanto en el juego como en los resultados, marcando una diferencia clara en el grupo."
+            ]
+          },
+          {
+            heading: "Triaca F.C. persigue en la segunda plaza",
+            paragraphs: [
+              "Por detrás del líder aparece Triaca F.C., segundo clasificado con 18 puntos, tratando de mantener su propio ritmo en la tabla mientras el Sevilla F.C. sigue contando sus encuentros por victorias.",
+              "Sostener una racha así exige no bajar el listón en ningún partido, independientemente del rival o del escenario."
+            ]
+          },
+          {
+            heading: "Un ritmo difícil de igualar",
+            paragraphs: [
+              "El Sevilla F.C. afronta las próximas jornadas con la intención de prolongar su pleno de triunfos en el Grupo 4.",
+              "Desde A Ras de Calle seguiremos el recorrido del líder y de sus perseguidores en este grupo."
+            ]
+          }
+        ]
+      },
+      "14": {
+        sections: [
+          {
+            heading: "Empate en lo más alto entre U.D. Soleá y C.D. Santiponce",
+            paragraphs: [
+              "U.D. Soleá y C.D. Santiponce comparten la primera posición del Grupo 5 de Tercera Andaluza Sevilla con 24 puntos, tras un arranque de temporada sobresaliente de ambos equipos.",
+              "Los dos conjuntos suman 8 victorias en 8 partidos jugados, firmando un inicio perfecto en cuanto a triunfos y marcando el paso en este grupo."
+            ]
+          },
+          {
+            heading: "Guillena C.F. completa la zona alta",
+            paragraphs: [
+              "Justo por detrás de los dos colíderes se sitúa Guillena C.F., tercero con 22 puntos en 9 encuentros disputados, manteniéndose muy cerca de la cabeza y pendiente de cualquier detalle.",
+              "Con registros tan altos en la parte superior, la pelea en el Grupo 5 promete ser intensa y disputada jornada tras jornada."
+            ]
+          },
+          {
+            heading: "Un pulso apasionante en el Grupo 5",
+            paragraphs: [
+              "U.D. Soleá, C.D. Santiponce y Guillena C.F. protagonizan uno de los duelos más atractivos en lo alto de la Tercera Andaluza sevillana.",
+              "Seguiremos cada jornada para ver quién logra imponerse en este tramo de la competición."
+            ]
+          }
+        ]
+      },
+      "15": {
+        sections: [
+          {
+            heading: "Mures C.F. manda con pleno de triunfos en el Grupo 6",
+            paragraphs: [
+              "Mures C.F. lidera la clasificación del Grupo 6 de Tercera Andaluza Sevilla con 24 puntos tras ganar los 8 partidos que ha disputado hasta el momento. El equipo mantiene el pleno de victorias y se afirma en la primera plaza.",
+              "Ocho triunfos en ocho jornadas reflejan un arranque contundente que sitúa a Mures C.F. como referencia en este grupo de Tercera Andaluza."
+            ]
+          },
+          {
+            heading: "Huevar C.F. y C.D. Salteras en persecución",
+            paragraphs: [
+              "Por detrás del líder marchan Huevar C.F. y C.D. Salteras con 16 puntos cada uno tras 9 partidos disputados, buscando mantener su regularidad y acercarse a la zona alta.",
+              "Para Mures C.F., el reto pasa por conservar la concentración y la solidez que le han permitido resolver cada encuentro hasta ahora."
+            ]
+          },
+          {
+            heading: "Seguimiento en el Grupo 6",
+            paragraphs: [
+              "El Grupo 6 continúa su curso con Mures C.F. marcando el ritmo en la cabeza de la tabla.",
+              "En A Ras de Calle te contamos toda la actualidad y las clasificaciones jornada a jornada."
+            ]
+          }
+        ]
+      }
     };
 
     const reader = document.getElementById("articleReader");
@@ -720,12 +1027,24 @@
       const title = card.querySelector(".news-title-btn").textContent.trim();
       const excerpt = card.querySelector(".news-excerpt").textContent.trim();
       const time = card.querySelector(".news-time").textContent.trim();
-      const paragraphs = fullArticles[id] || [excerpt];
+      const articleData = fullArticles[id];
 
       readerCategory.textContent = category;
       readerTitle.textContent = title;
       readerMeta.textContent = time;
-      readerBody.innerHTML = paragraphs.map((p) => `<p>${p}</p>`).join("");
+
+      if (articleData && Array.isArray(articleData.sections)) {
+        readerBody.innerHTML = articleData.sections
+          .map(
+            (sec) => `
+              <h3>${sec.heading}</h3>
+              ${sec.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+            `
+          )
+          .join("");
+      } else {
+        readerBody.innerHTML = `<p>${excerpt}</p>`;
+      }
 
       listWrap.classList.add("hidden");
       reader.classList.add("open");
