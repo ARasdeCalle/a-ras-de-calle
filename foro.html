@@ -253,6 +253,80 @@
       background-color: var(--accent-gold-hover);
     }
 
+    /* Filtro por categoría */
+    .filter-bar {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-gold);
+      white-space: nowrap;
+    }
+
+    .filter-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .filter-btn {
+      background-color: rgba(148, 178, 214, 0.09);
+      color: #d6e2f0;
+      border: 1px solid rgba(148, 178, 214, 0.2);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: rgba(223, 162, 21, 0.45);
+      color: #ffffff;
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent-gold);
+      color: #071324;
+      border-color: var(--accent-gold);
+      font-weight: 800;
+    }
+
+    .btn-reset-filter {
+      margin-top: 10px;
+      background-color: transparent;
+      color: var(--text-gold);
+      border: 1px solid rgba(223, 162, 21, 0.45);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-reset-filter:hover {
+      background-color: var(--accent-gold);
+      color: #071324;
+    }
+
     .threads-list {
       display: flex;
       flex-direction: column;
@@ -510,7 +584,8 @@
       }
 
       .forum-form,
-      .thread-card {
+      .thread-card,
+      .filter-bar {
         padding: 16px;
       }
 
@@ -585,6 +660,19 @@
         <input type="text" id="titleInput" placeholder="Título del tema..." />
         <textarea id="messageInput" rows="3" placeholder="Escribe tu mensaje..."></textarea>
         <button type="button" class="btn-submit" id="submitBtn">Publicar en el Foro</button>
+      </section>
+
+      <!-- Filtro por categoría -->
+      <section class="filter-bar" aria-label="Filtrar debates por categoría">
+        <span class="filter-label">Filtrar categoría:</span>
+        <div class="filter-buttons" id="categoryFilterBar">
+          <button type="button" class="filter-btn active" data-category="Todas">Todas</button>
+          <button type="button" class="filter-btn" data-category="3ª RFEF">3ª RFEF</button>
+          <button type="button" class="filter-btn" data-category="División de Honor">División de Honor</button>
+          <button type="button" class="filter-btn" data-category="1ª Andaluza">1ª Andaluza</button>
+          <button type="button" class="filter-btn" data-category="2ª Andaluza">2ª Andaluza</button>
+          <button type="button" class="filter-btn" data-category="3ª Andaluza">3ª Andaluza</button>
+        </div>
       </section>
 
       <!-- Lista de Debates en Directo -->
@@ -670,6 +758,13 @@
     const openThreads = new Set();
     // Guardamos los listeners activos de respuestas para limpiarlos si cambia la lista de hilos
     const replyUnsubs = new Map();
+    // Guardamos todos los hilos cargados y la categoría activa del filtro
+    let allThreads = [];
+    let selectedCategory = "Todas";
+
+    function normalizeCategory(cat) {
+      return (cat || "").trim().toLowerCase();
+    }
 
     function formatDate(timestamp) {
       if (!timestamp || typeof timestamp.toDate !== "function") {
@@ -683,6 +778,23 @@
         minute: "2-digit"
       });
     }
+
+    function setActiveFilter(category) {
+      selectedCategory = category;
+      document.querySelectorAll("#categoryFilterBar .filter-btn").forEach((btn) => {
+        const isMatch = btn.dataset.category === category;
+        btn.classList.toggle("active", isMatch);
+        btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+      });
+      renderThreads();
+    }
+
+    document.querySelectorAll("#categoryFilterBar .filter-btn").forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.classList.contains("active") ? "true" : "false");
+      btn.addEventListener("click", function() {
+        setActiveFilter(btn.dataset.category || "Todas");
+      });
+    });
 
     document.getElementById("submitBtn").addEventListener("click", async function() {
       const author = document.getElementById("authorInput").value.trim() || "Aficionado";
@@ -770,25 +882,44 @@
       replyUnsubs.set(threadId, unsub);
     }
 
-    const q = query(collection(db, "threads"), orderBy("createdAt", "desc"));
-    onSnapshot(q, (snapshot) => {
+    function renderThreads() {
       const threadsContainer = document.getElementById("forumThreads");
 
-      // Limpiar listeners anteriores de respuestas
+      // Limpiar listeners anteriores de respuestas antes de repintar
       replyUnsubs.forEach((unsub) => unsub());
       replyUnsubs.clear();
 
       threadsContainer.innerHTML = "";
 
-      if (snapshot.empty) {
+      if (allThreads.length === 0) {
         threadsContainer.innerHTML = '<div class="loading-text">No hay debates todavía. ¡Sé el primero en escribir!</div>';
         return;
       }
 
-      snapshot.forEach((docSnap) => {
-        const threadId = docSnap.id;
-        const data = docSnap.data();
+      const filteredThreads = selectedCategory === "Todas"
+        ? allThreads
+        : allThreads.filter((t) => normalizeCategory(t.data.category) === normalizeCategory(selectedCategory));
 
+      if (filteredThreads.length === 0) {
+        const emptyBox = document.createElement("div");
+        emptyBox.className = "loading-text";
+
+        const msg = document.createElement("div");
+        msg.textContent = `No hay debates abiertos en "${selectedCategory}" todavía.`;
+
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "btn-reset-filter";
+        resetBtn.textContent = "Ver todas las categorías";
+        resetBtn.addEventListener("click", () => setActiveFilter("Todas"));
+
+        emptyBox.appendChild(msg);
+        emptyBox.appendChild(resetBtn);
+        threadsContainer.appendChild(emptyBox);
+        return;
+      }
+
+      filteredThreads.forEach(({ id: threadId, data }) => {
         const card = document.createElement("article");
         card.className = "thread-card";
 
@@ -800,7 +931,7 @@
         strongAuthor.textContent = data.author || "Aficionado";
         const catSpan = document.createElement("span");
         catSpan.className = "thread-category";
-        catSpan.textContent = data.category || "";
+        catSpan.textContent = data.category || "General";
 
         authorSpan.appendChild(strongAuthor);
         authorSpan.appendChild(document.createTextNode(" en "));
@@ -842,7 +973,6 @@
         const replyAuthorInput = document.createElement("input");
         replyAuthorInput.type = "text";
         replyAuthorInput.placeholder = "Tu nombre para responder...";
-        // Reutiliza el nombre ya escrito en el formulario principal si existe
         const mainAuthorVal = document.getElementById("authorInput").value.trim();
         if (mainAuthorVal) {
           replyAuthorInput.value = mainAuthorVal;
@@ -915,6 +1045,18 @@
 
         subscribeToReplies(threadId, repliesList, toggleBtn);
       });
+    }
+
+    const q = query(collection(db, "threads"), orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot) => {
+      allThreads = [];
+      snapshot.forEach((docSnap) => {
+        allThreads.push({
+          id: docSnap.id,
+          data: docSnap.data()
+        });
+      });
+      renderThreads();
     });
   </script>
 </body>
