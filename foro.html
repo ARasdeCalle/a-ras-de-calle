@@ -79,7 +79,7 @@
     .header-inner {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -96,6 +96,15 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       white-space: nowrap;
+    }
+
+    .brand-logo-img {
+      height: 44px;
+      width: auto;
+      max-width: 190px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
     }
 
     .brand-badge {
@@ -602,6 +611,11 @@
         padding-right: 16px;
       }
 
+      .brand-logo-img {
+        height: 38px;
+        max-width: 160px;
+      }
+
       .footer-grid {
         grid-template-columns: 1fr;
       }
@@ -613,9 +627,8 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-badge">ARC</span>
-        <span>A Ras de Calle</span>
+      <a href="index.html" class="brand" aria-label="A Ras de Calle - Inicio">
+        <img src="logo-a-ras-de-calle.jpg" alt="A Ras de Calle" class="brand-logo-img" />
       </a>
 
       <nav aria-label="Navegación principal">
