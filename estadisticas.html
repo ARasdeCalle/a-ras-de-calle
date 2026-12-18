@@ -322,6 +322,11 @@
       color: var(--text-gold);
     }
 
+    .retired-row td {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
     .site-footer {
       margin-top: auto;
       background-color: var(--bg-header);
@@ -470,7 +475,7 @@
       <div class="table-container">
         <div class="table-header-title">
           <span id="tableTitle">Clasificación</span>
-          <span class="table-badge" id="tableJornada">Actualizado 17 Nov 2026</span>
+          <span class="table-badge" id="tableJornada">Actualizado</span>
         </div>
         <table>
           <thead>
@@ -482,6 +487,9 @@
               <th class="text-center">G</th>
               <th class="text-center">E</th>
               <th class="text-center">P</th>
+              <th class="text-center">GF</th>
+              <th class="text-center">GC</th>
+              <th class="text-center">DG</th>
             </tr>
           </thead>
           <tbody id="standingsBody"></tbody>
@@ -539,214 +547,250 @@
   <script>
     const standingsData = {
       "Tercera Federación": {
-        "Grupo 10": [
-          { pos: 1, name: "Dos Hermanas Club de Fútbol 1971", pts: 23, j: 11, g: 7, e: 2, p: 2 },
-          { pos: 2, name: "San Roque de Lepe C.D., S.A.D.", pts: 23, j: 11, g: 7, e: 2, p: 2 },
-          { pos: 3, name: "Racing Club Portuense", pts: 21, j: 11, g: 6, e: 3, p: 2 },
-          { pos: 4, name: "Real Betis Balompié S.A.D.", pts: 20, j: 11, g: 6, e: 2, p: 3 },
-          { pos: 5, name: "Xerez Deportivo F.C.", pts: 19, j: 11, g: 5, e: 4, p: 2 },
-          { pos: 6, name: "C.D. Utrera", pts: 19, j: 10, g: 6, e: 1, p: 3 },
-          { pos: 7, name: "C.D. Espejeña", pts: 17, j: 11, g: 5, e: 2, p: 4 },
-          { pos: 8, name: "U.D. Tomares", pts: 17, j: 11, g: 5, e: 2, p: 4 },
-          { pos: 9, name: "C.D. Pozoblanco", pts: 13, j: 11, g: 3, e: 4, p: 4 },
-          { pos: 10, name: "Real Balompédica Linense", pts: 13, j: 11, g: 3, e: 4, p: 4 },
-          { pos: 11, name: "Chiclana C.F.", pts: 12, j: 11, g: 3, e: 3, p: 5 },
-          { pos: 12, name: "A.D. Ceuta F.C.", pts: 12, j: 11, g: 3, e: 3, p: 5 },
-          { pos: 13, name: "Conil C.F.", pts: 12, j: 11, g: 3, e: 3, p: 5 },
-          { pos: 14, name: "Cádiz C.F., S.A.D.", pts: 10, j: 11, g: 1, e: 7, p: 3 },
-          { pos: 15, name: "Córdoba C.F.", pts: 10, j: 10, g: 2, e: 4, p: 4 },
-          { pos: 16, name: "Sevilla F.C., S.A.D.", pts: 9, j: 11, g: 1, e: 6, p: 4 },
-          { pos: 17, name: "Atlético Onubense", pts: 8, j: 11, g: 2, e: 2, p: 7 },
-          { pos: 18, name: "Bollullos C.F.", pts: 7, j: 11, g: 1, e: 4, p: 6 }
-        ]
+        "Grupo 10": {
+          corte: "JOR.1 (6/9/2026) a JOR.16 (13/12/2026)",
+          rows: [
+            { pos: 1, name: "Dos Hermanas CF 1971", pts: 36, j: 16, g: 11, e: 3, p: 2, gf: 38, gc: 17, dg: "+21" },
+            { pos: 2, name: "Real Betis C", pts: 35, j: 16, g: 11, e: 2, p: 3, gf: 41, gc: 23, dg: "+18" },
+            { pos: 3, name: "Xerez D.F.C.", pts: 32, j: 16, g: 9, e: 5, p: 2, gf: 25, gc: 16, dg: "+9" },
+            { pos: 4, name: "Racing C. Portuense", pts: 31, j: 16, g: 9, e: 4, p: 3, gf: 28, gc: 15, dg: "+13" },
+            { pos: 5, name: "San Roque de Lepe", pts: 30, j: 16, g: 9, e: 3, p: 4, gf: 29, gc: 15, dg: "+14" },
+            { pos: 6, name: "U.D. Tomares", pts: 27, j: 16, g: 8, e: 3, p: 5, gf: 22, gc: 17, dg: "+5" },
+            { pos: 7, name: "C.D. Utrera", pts: 23, j: 16, g: 7, e: 2, p: 7, gf: 22, gc: 29, dg: "-7" },
+            { pos: 8, name: "Sevilla F.C. C", pts: 21, j: 16, g: 5, e: 6, p: 5, gf: 21, gc: 24, dg: "-3" },
+            { pos: 9, name: "Egabrense C.D.", pts: 19, j: 16, g: 5, e: 4, p: 7, gf: 28, gc: 29, dg: "-1" },
+            { pos: 10, name: "A.D. Ceuta F.C. B", pts: 19, j: 16, g: 5, e: 4, p: 7, gf: 23, gc: 25, dg: "-2" },
+            { pos: 11, name: "R.B. Linense", pts: 18, j: 16, g: 4, e: 6, p: 6, gf: 18, gc: 20, dg: "-2" },
+            { pos: 12, name: "C.D. Pozoblanco", pts: 18, j: 16, g: 4, e: 6, p: 6, gf: 24, gc: 28, dg: "-4" },
+            { pos: 13, name: "Chiclana C.F.", pts: 18, j: 16, g: 4, e: 6, p: 6, gf: 18, gc: 23, dg: "-5" },
+            { pos: 14, name: "Cádiz Mirandilla C.F", pts: 17, j: 16, g: 3, e: 8, p: 5, gf: 16, gc: 19, dg: "-3" },
+            { pos: 15, name: "Córdoba C.F. B", pts: 16, j: 16, g: 4, e: 4, p: 8, gf: 15, gc: 20, dg: "-5" },
+            { pos: 16, name: "Conil C.F.", pts: 16, j: 16, g: 4, e: 4, p: 8, gf: 11, gc: 24, dg: "-13" },
+            { pos: 17, name: "Bollullos C.F.", pts: 10, j: 16, g: 2, e: 4, p: 10, gf: 16, gc: 26, dg: "-10" },
+            { pos: 18, name: "Atlético Onubense", pts: 8, j: 16, g: 2, e: 2, p: 12, gf: 11, gc: 36, dg: "-25" }
+          ]
+        }
       },
       "División de Honor Andaluza": {
-        "Grupo 1": [
-          { pos: 1, name: "Palma del Río Atlético C.F.", pts: 23, j: 10, g: 7, e: 2, p: 1 },
-          { pos: 2, name: "La Palma C.F.", pts: 21, j: 11, g: 7, e: 0, p: 4 },
-          { pos: 3, name: "Montilla C.F.", pts: 21, j: 11, g: 6, e: 3, p: 2 },
-          { pos: 4, name: "C.D. Cabecense", pts: 19, j: 10, g: 5, e: 4, p: 1 },
-          { pos: 5, name: "Arcos C.F.", pts: 19, j: 10, g: 5, e: 4, p: 1 },
-          { pos: 6, name: "Coria C.F.", pts: 18, j: 10, g: 5, e: 3, p: 2 },
-          { pos: 7, name: "C.D. Montalbeño", pts: 17, j: 11, g: 4, e: 5, p: 2 },
-          { pos: 8, name: "Almodóvar del Río C.F.", pts: 16, j: 10, g: 4, e: 4, p: 2 },
-          { pos: 9, name: "Unión Balompédica Lebrijana", pts: 15, j: 9, g: 4, e: 3, p: 2 },
-          { pos: 10, name: "Castilleja C.F.", pts: 14, j: 11, g: 3, e: 5, p: 3 },
-          { pos: 11, name: "Rayo Sanluqueño C.D.", pts: 13, j: 10, g: 3, e: 4, p: 3 },
-          { pos: 12, name: "Isla Cristina C.F.", pts: 12, j: 10, g: 3, e: 3, p: 4 },
-          { pos: 13, name: "U.P. Viso", pts: 11, j: 10, g: 3, e: 2, p: 5 },
-          { pos: 14, name: "C.D. Moguer", pts: 10, j: 10, g: 3, e: 1, p: 6 },
-          { pos: 15, name: "U.D. Rinconada", pts: 10, j: 11, g: 3, e: 1, p: 7 },
-          { pos: 16, name: "C.D. Atlético Espeleño", pts: 9, j: 11, g: 2, e: 3, p: 6 },
-          { pos: 17, name: "C.D. Internacional de Sevilla", pts: 8, j: 10, g: 2, e: 2, p: 6 },
-          { pos: 18, name: "Cádiz C.F., S.A.D.", pts: 7, j: 11, g: 1, e: 4, p: 6 },
-          { pos: 19, name: "Aroche C.F.", pts: 3, j: 10, g: 0, e: 3, p: 7 }
-        ]
+        "Grupo 1": {
+          corte: "JOR.1 (13/9/2026) a JOR.16 (13/12/2026)",
+          rows: [
+            { pos: 1, name: "Atco. Palma del Río", pts: 38, j: 15, g: 12, e: 2, p: 1, gf: 42, gc: 14, dg: "+28" },
+            { pos: 2, name: "Montilla C.F.", pts: 33, j: 15, g: 10, e: 3, p: 2, gf: 31, gc: 14, dg: "+17" },
+            { pos: 3, name: "La Palma C.F.", pts: 32, j: 16, g: 10, e: 2, p: 4, gf: 30, gc: 15, dg: "+15" },
+            { pos: 4, name: "U.B. Lebrijana", pts: 30, j: 15, g: 9, e: 3, p: 3, gf: 30, gc: 11, dg: "+19" },
+            { pos: 5, name: "Arcos C.F.", pts: 27, j: 15, g: 7, e: 6, p: 2, gf: 31, gc: 18, dg: "+13" },
+            { pos: 6, name: "C.D. Cabecense", pts: 26, j: 15, g: 7, e: 5, p: 3, gf: 35, gc: 23, dg: "+12" },
+            { pos: 7, name: "Coria C.F.", pts: 25, j: 15, g: 7, e: 4, p: 4, gf: 24, gc: 16, dg: "+8" },
+            { pos: 8, name: "Rayo Sanluqueño", pts: 22, j: 15, g: 6, e: 4, p: 5, gf: 31, gc: 25, dg: "+6" },
+            { pos: 9, name: "Castilleja C.F.", pts: 21, j: 15, g: 5, e: 6, p: 4, gf: 21, gc: 19, dg: "+2" },
+            { pos: 10, name: "Almodóvar del Río", pts: 21, j: 15, g: 5, e: 6, p: 4, gf: 31, gc: 34, dg: "-3" },
+            { pos: 11, name: "U.D. Rinconada", pts: 21, j: 16, g: 6, e: 3, p: 7, gf: 23, gc: 27, dg: "-4" },
+            { pos: 12, name: "Montalbeño C.D.", pts: 21, j: 16, g: 5, e: 6, p: 5, gf: 23, gc: 27, dg: "-4" },
+            { pos: 13, name: "U.P. Viso", pts: 18, j: 14, g: 5, e: 3, p: 6, gf: 22, gc: 25, dg: "-3" },
+            { pos: 14, name: "Isla Cristina F.C.", pts: 15, j: 15, g: 4, e: 3, p: 8, gf: 23, gc: 32, dg: "-9" },
+            { pos: 15, name: "Cádiz C.F. C", pts: 11, j: 15, g: 2, e: 5, p: 8, gf: 16, gc: 24, dg: "-8" },
+            { pos: 16, name: "Atlético Espeleño", pts: 11, j: 15, g: 2, e: 5, p: 8, gf: 14, gc: 25, dg: "-11" },
+            { pos: 17, name: "C.D. Moguer", pts: 10, j: 15, g: 3, e: 1, p: 11, gf: 19, gc: 33, dg: "-14" },
+            { pos: 18, name: "C.D. Inter Sevilla", pts: 8, j: 15, g: 2, e: 2, p: 11, gf: 15, gc: 49, dg: "-34" },
+            { pos: 19, name: "Aroche C.F.", pts: 2, j: 14, g: 0, e: 3, p: 11, gf: 16, gc: 46, dg: "-30" }
+          ]
+        }
       },
       "Primera Andaluza Sevilla": {
-        "Grupo Único": [
-          { pos: 1, name: "U.D. Pilas", pts: 22, j: 10, g: 7, e: 1, p: 2 },
-          { pos: 2, name: "A.D. San José", pts: 21, j: 10, g: 6, e: 3, p: 1 },
-          { pos: 3, name: "C.D. Mairena", pts: 21, j: 10, g: 6, e: 3, p: 1 },
-          { pos: 4, name: "La Barrera C.F.", pts: 21, j: 10, g: 6, e: 3, p: 1 },
-          { pos: 5, name: "A.D. Mosqueo", pts: 19, j: 10, g: 6, e: 1, p: 3 },
-          { pos: 6, name: "C.D. Ventippo Balompié", pts: 18, j: 10, g: 5, e: 3, p: 2 },
-          { pos: 7, name: "Torreblanca C.F.", pts: 15, j: 10, g: 4, e: 3, p: 3 },
-          { pos: 8, name: "Osuna Bote Club", pts: 14, j: 10, g: 3, e: 5, p: 2 },
-          { pos: 9, name: "C.D. Alcalá", pts: 14, j: 10, g: 4, e: 2, p: 4 },
-          { pos: 10, name: "Palomares C.F.", pts: 14, j: 10, g: 4, e: 2, p: 4 },
-          { pos: 11, name: "C.D. Pedrera", pts: 13, j: 10, g: 3, e: 4, p: 3 },
-          { pos: 12, name: "C.D. San Marcos", pts: 10, j: 10, g: 3, e: 1, p: 6 },
-          { pos: 13, name: "Camas C.F.", pts: 10, j: 10, g: 3, e: 1, p: 6 },
-          { pos: 14, name: "Lora C.F.", pts: 10, j: 10, g: 2, e: 4, p: 4 },
-          { pos: 15, name: "U.D. Villaverde", pts: 9, j: 10, g: 3, e: 0, p: 7 },
-          { pos: 16, name: "C.D. Montequinto", pts: 8, j: 10, g: 2, e: 2, p: 6 },
-          { pos: 17, name: "C.D. Arahal Balompié", pts: 6, j: 10, g: 2, e: 0, p: 8 },
-          { pos: 18, name: "U.D. Bellavista", pts: 6, j: 10, g: 2, e: 0, p: 8 }
-        ]
+        "Grupo Único": {
+          corte: "JOR.1 (13/9/2026) a JOR.15 (13/12/2026)",
+          rows: [
+            { pos: 1, name: "La Barrera C.F.", pts: 36, j: 15, g: 11, e: 3, p: 1, gf: 26, gc: 10, dg: "+16" },
+            { pos: 2, name: "U.D. Pilas", pts: 33, j: 15, g: 10, e: 3, p: 2, gf: 25, gc: 12, dg: "+13" },
+            { pos: 3, name: "A.D. San José", pts: 29, j: 15, g: 8, e: 5, p: 2, gf: 32, gc: 11, dg: "+21" },
+            { pos: 4, name: "C.D. Mairena", pts: 28, j: 15, g: 8, e: 5, p: 2, gf: 25, gc: 10, dg: "+15" },
+            { pos: 5, name: "Torreblanca C.F.", pts: 28, j: 15, g: 8, e: 4, p: 3, gf: 19, gc: 10, dg: "+9" },
+            { pos: 6, name: "A.D. Mosqueo", pts: 27, j: 15, g: 8, e: 3, p: 4, gf: 30, gc: 21, dg: "+9" },
+            { pos: 7, name: "C.D. Pedrera", pts: 23, j: 15, g: 6, e: 5, p: 4, gf: 16, gc: 18, dg: "-2" },
+            { pos: 8, name: "Palomares C.F.", pts: 22, j: 15, g: 6, e: 4, p: 5, gf: 22, gc: 24, dg: "-2" },
+            { pos: 9, name: "C.D. Alcalá", pts: 21, j: 15, g: 6, e: 3, p: 6, gf: 22, gc: 21, dg: "+1" },
+            { pos: 10, name: "C.D. San Marcos", pts: 20, j: 15, g: 6, e: 2, p: 7, gf: 21, gc: 12, dg: "+9" },
+            { pos: 11, name: "C.D. Ventippo", pts: 20, j: 15, g: 5, e: 5, p: 5, gf: 18, gc: 15, dg: "+3" },
+            { pos: 12, name: "Osuna Bote Club", pts: 15, j: 15, g: 3, e: 6, p: 6, gf: 15, gc: 16, dg: "-1" },
+            { pos: 13, name: "U.D. Villaverde", pts: 14, j: 15, g: 4, e: 2, p: 9, gf: 19, gc: 30, dg: "-11" },
+            { pos: 14, name: "Lora C.F.", pts: 14, j: 15, g: 3, e: 5, p: 7, gf: 10, gc: 24, dg: "-14" },
+            { pos: 15, name: "U.D. Bellavista", pts: 12, j: 15, g: 4, e: 0, p: 11, gf: 14, gc: 31, dg: "-17" },
+            { pos: 16, name: "C.D. Montequinto", pts: 12, j: 15, g: 3, e: 3, p: 9, gf: 13, gc: 31, dg: "-18" },
+            { pos: 17, name: "Arahal Balompié", pts: 10, j: 15, g: 3, e: 1, p: 11, gf: 8, gc: 23, dg: "-15" },
+            { pos: 18, name: "Camas C.F.", pts: 10, j: 15, g: 3, e: 1, p: 11, gf: 19, gc: 35, dg: "-16" }
+          ]
+        }
       },
       "Segunda Andaluza Sevilla": {
-        "Grupo 1": [
-          { pos: 1, name: "C.D. El Palmar Vereda Real", pts: 20, j: 10, g: 6, e: 2, p: 2 },
-          { pos: 2, name: "U.D. Morón C.F.", pts: 19, j: 10, g: 6, e: 1, p: 3 },
-          { pos: 3, name: "C.D. Los Palacios C.F.", pts: 19, j: 10, g: 6, e: 1, p: 3 },
-          { pos: 4, name: "P.D. Rociera", pts: 19, j: 10, g: 6, e: 1, p: 3 },
-          { pos: 5, name: "Calavera C.F.", pts: 18, j: 10, g: 5, e: 3, p: 2 },
-          { pos: 6, name: "Écija Balompié, S.A.D.", pts: 17, j: 10, g: 5, e: 2, p: 3 },
-          { pos: 7, name: "A.D. Cerro del Águila", pts: 17, j: 10, g: 5, e: 2, p: 3 },
-          { pos: 8, name: "La Liara Balompié", pts: 14, j: 10, g: 4, e: 2, p: 4 },
-          { pos: 9, name: "Dos Hermanas Club de Fútbol 1971 B", pts: 14, j: 10, g: 4, e: 2, p: 4 },
-          { pos: 10, name: "C.D. Utrera", pts: 14, j: 10, g: 4, e: 2, p: 4 },
-          { pos: 11, name: "C.D. Demo", pts: 13, j: 10, g: 3, e: 4, p: 3 },
-          { pos: 12, name: "Club Atlético Central", pts: 12, j: 10, g: 3, e: 3, p: 4 },
-          { pos: 13, name: "La Motilla F.C.", pts: 11, j: 10, g: 3, e: 3, p: 4 },
-          { pos: 14, name: "C.D. Asoc. Dva. Nervión", pts: 10, j: 10, g: 2, e: 4, p: 4 },
-          { pos: 15, name: "Estrella San Agustín", pts: 10, j: 10, g: 2, e: 4, p: 4 },
-          { pos: 16, name: "C.D. Fuentes", pts: 10, j: 10, g: 3, e: 1, p: 6 },
-          { pos: 17, name: "C.D. de Fútbol Herrera", pts: 7, j: 10, g: 2, e: 1, p: 7 },
-          { pos: 18, name: "C.D. Cabecense", pts: 5, j: 10, g: 1, e: 2, p: 7 }
-        ],
-        "Grupo 2": [
-          { pos: 1, name: "Olivarense Atlético", pts: 24, j: 10, g: 7, e: 3, p: 0 },
-          { pos: 2, name: "Atco. Algabeño", pts: 22, j: 10, g: 7, e: 1, p: 2 },
-          { pos: 3, name: "C.D. Minas", pts: 18, j: 10, g: 5, e: 3, p: 2 },
-          { pos: 4, name: "C.D. Aznalcázar", pts: 18, j: 10, g: 5, e: 3, p: 2 },
-          { pos: 5, name: "Triana C.F.", pts: 17, j: 10, g: 5, e: 2, p: 3 },
-          { pos: 6, name: "Vistahermosa C.F.", pts: 16, j: 10, g: 5, e: 1, p: 4 },
-          { pos: 7, name: "Atlético Sanlúcar C.F.", pts: 16, j: 10, g: 5, e: 1, p: 4 },
-          { pos: 8, name: "Espartinas C.F.", pts: 15, j: 10, g: 5, e: 0, p: 5 },
-          { pos: 9, name: "U.D. Loreto", pts: 13, j: 10, g: 4, e: 1, p: 5 },
-          { pos: 10, name: "Benacazón C.F.", pts: 13, j: 10, g: 3, e: 4, p: 3 },
-          { pos: 11, name: "C.D. Valencina F.C.", pts: 13, j: 10, g: 3, e: 4, p: 3 },
-          { pos: 12, name: "Puebla C.F.", pts: 13, j: 10, g: 4, e: 2, p: 4 },
-          { pos: 13, name: "C.M.D. San Juan", pts: 9, j: 10, g: 2, e: 3, p: 5 },
-          { pos: 14, name: "Villafranco C.F.", pts: 9, j: 10, g: 2, e: 3, p: 5 },
-          { pos: 15, name: "Campana Balompié", pts: 9, j: 10, g: 2, e: 3, p: 5 },
-          { pos: 16, name: "Villanueva Atlético", pts: 9, j: 10, g: 3, e: 0, p: 7 },
-          { pos: 17, name: "C.D. Gelves", pts: 7, j: 10, g: 2, e: 2, p: 6 },
-          { pos: 18, name: "Camino Viejo C.F.", pts: 7, j: 10, g: 1, e: 4, p: 5 }
-        ]
+        "Grupo 1": {
+          corte: "JOR.1 (13/9/2026) a JOR.15 (13/12/2026)",
+          rows: [
+            { pos: 1, name: "El Palmar Vda. Real", pts: 32, j: 15, g: 10, e: 2, p: 3, gf: 38, gc: 18, dg: "+20" },
+            { pos: 2, name: "U.D. Morón C.F.", pts: 28, j: 15, g: 9, e: 1, p: 5, gf: 41, gc: 22, dg: "+19" },
+            { pos: 3, name: "Écija Balompié", pts: 27, j: 15, g: 8, e: 3, p: 4, gf: 25, gc: 14, dg: "+11" },
+            { pos: 4, name: "P.D. Rociera", pts: 26, j: 15, g: 8, e: 2, p: 5, gf: 34, gc: 28, dg: "+6" },
+            { pos: 5, name: "Los Palacios C.F.", pts: 26, j: 15, g: 8, e: 2, p: 5, gf: 25, gc: 22, dg: "+3" },
+            { pos: 6, name: "Calavera C.F.", pts: 25, j: 15, g: 7, e: 4, p: 4, gf: 20, gc: 14, dg: "+6" },
+            { pos: 7, name: "La Liara Balompié", pts: 22, j: 15, g: 6, e: 4, p: 5, gf: 27, gc: 23, dg: "+4" },
+            { pos: 8, name: "Atlético Central B", pts: 22, j: 15, g: 6, e: 4, p: 5, gf: 23, gc: 19, dg: "+4" },
+            { pos: 9, name: "Dos Hermanas CF B", pts: 22, j: 15, g: 6, e: 4, p: 5, gf: 23, gc: 22, dg: "+1" },
+            { pos: 10, name: "C.D. Utrera B", pts: 22, j: 15, g: 6, e: 4, p: 5, gf: 19, gc: 20, dg: "-1" },
+            { pos: 11, name: "Cerro del Águila", pts: 21, j: 15, g: 6, e: 3, p: 6, gf: 21, gc: 20, dg: "+1" },
+            { pos: 12, name: "C.D. Fuentes", pts: 20, j: 15, g: 6, e: 2, p: 7, gf: 26, gc: 34, dg: "-8" },
+            { pos: 13, name: "C.D. Demo", pts: 17, j: 15, g: 4, e: 5, p: 6, gf: 18, gc: 24, dg: "-6" },
+            { pos: 14, name: "La Motilla F.C.", pts: 15, j: 15, g: 4, e: 3, p: 8, gf: 16, gc: 23, dg: "-7" },
+            { pos: 15, name: "C.A.D. Nervión", pts: 14, j: 15, g: 3, e: 5, p: 7, gf: 18, gc: 25, dg: "-7" },
+            { pos: 16, name: "C.D. Herrera", pts: 14, j: 15, g: 4, e: 2, p: 9, gf: 22, gc: 38, dg: "-16" },
+            { pos: 17, name: "Estrella San Agustín", pts: 13, j: 15, g: 3, e: 4, p: 8, gf: 17, gc: 34, dg: "-17" },
+            { pos: 18, name: "C.D. Cabecense B", pts: 11, j: 15, g: 3, e: 2, p: 10, gf: 18, gc: 31, dg: "-13" }
+          ]
+        },
+        "Grupo 2": {
+          corte: "JOR.1 (13/9/2026) a JOR.16 (18/12/2026)",
+          rows: [
+            { pos: 1, name: "Atlético Algabeño", pts: 34, j: 15, g: 11, e: 1, p: 3, gf: 27, gc: 14, dg: "+13" },
+            { pos: 2, name: "C.D. Minas", pts: 31, j: 15, g: 9, e: 4, p: 2, gf: 36, gc: 16, dg: "+20" },
+            { pos: 3, name: "C.D. Aznalcázar", pts: 31, j: 15, g: 9, e: 4, p: 2, gf: 30, gc: 16, dg: "+14" },
+            { pos: 4, name: "Atlético Olivarense", pts: 28, j: 16, g: 8, e: 4, p: 4, gf: 30, gc: 22, dg: "+8" },
+            { pos: 5, name: "Benacazón C.F.", pts: 23, j: 14, g: 6, e: 5, p: 3, gf: 19, gc: 10, dg: "+9" },
+            { pos: 6, name: "Valencina F.C.", pts: 23, j: 15, g: 6, e: 5, p: 4, gf: 28, gc: 23, dg: "+5" },
+            { pos: 7, name: "Puebla C.F.", pts: 23, j: 16, g: 7, e: 3, p: 6, gf: 28, gc: 28, dg: "0" },
+            { pos: 8, name: "U.D. Loreto", pts: 22, j: 15, g: 7, e: 1, p: 7, gf: 40, gc: 29, dg: "+11" },
+            { pos: 9, name: "Vistahermosa C.F.", pts: 22, j: 15, g: 6, e: 4, p: 5, gf: 29, gc: 26, dg: "+3" },
+            { pos: 10, name: "Espartinas C.F.", pts: 20, j: 15, g: 6, e: 2, p: 7, gf: 24, gc: 27, dg: "-3" },
+            { pos: 11, name: "Triana C.F.", pts: 20, j: 15, g: 6, e: 2, p: 7, gf: 16, gc: 24, dg: "-8" },
+            { pos: 12, name: "Atlético Sanlúcar", pts: 17, j: 14, g: 5, e: 2, p: 7, gf: 20, gc: 29, dg: "-9" },
+            { pos: 13, name: "C.D. Gelves", pts: 16, j: 15, g: 4, e: 4, p: 7, gf: 31, gc: 32, dg: "-1" },
+            { pos: 14, name: "Camino Viejo C.F.", pts: 14, j: 15, g: 3, e: 5, p: 7, gf: 20, gc: 34, dg: "-14" },
+            { pos: 15, name: "C.M.D. San Juan", pts: 13, j: 15, g: 3, e: 4, p: 8, gf: 23, gc: 34, dg: "-11" },
+            { pos: 16, name: "Villafranco C.F.", pts: 13, j: 15, g: 3, e: 4, p: 8, gf: 21, gc: 32, dg: "-11" },
+            { pos: 17, name: "Campana Balompié", pts: 13, j: 15, g: 3, e: 4, p: 8, gf: 18, gc: 33, dg: "-15" },
+            { pos: 18, name: "Villanueva Atletico", pts: 11, j: 15, g: 3, e: 2, p: 10, gf: 17, gc: 28, dg: "-11" }
+          ]
+        }
       },
       "Tercera Andaluza Sevilla": {
-        "Grupo 1": [
-          { pos: 1, name: "Guadalcanal C.D.", pts: 21, j: 9, g: 6, e: 3, p: 0 },
-          { pos: 2, name: "C.D. Peñaflor F.S.", pts: 17, j: 8, g: 5, e: 2, p: 1 },
-          { pos: 3, name: "C.D. de Fútbol Cazalla Sierra", pts: 17, j: 9, g: 5, e: 2, p: 2 },
-          { pos: 4, name: "U.D. Constantina", pts: 16, j: 9, g: 5, e: 1, p: 3 },
-          { pos: 5, name: "C.D. Celti Puebla", pts: 14, j: 8, g: 4, e: 2, p: 2 },
-          { pos: 6, name: "Brenes Balompié", pts: 14, j: 8, g: 4, e: 2, p: 2 },
-          { pos: 7, name: "Alcalá del Río C.F.", pts: 13, j: 9, g: 4, e: 1, p: 4 },
-          { pos: 8, name: "C.D. Cantillana", pts: 12, j: 8, g: 3, e: 3, p: 2 },
-          { pos: 9, name: "Club Deportivo Oduciarosal", pts: 11, j: 8, g: 3, e: 2, p: 3 },
-          { pos: 10, name: "CD Priorato Juventud de Fútbol", pts: 11, j: 9, g: 3, e: 2, p: 4 },
-          { pos: 11, name: "Burguillos C.D.", pts: 9, j: 8, g: 3, e: 0, p: 5 },
-          { pos: 12, name: "C.D. Alcolea del Río F.C.", pts: 8, j: 8, g: 2, e: 2, p: 4 },
-          { pos: 13, name: "Cañada Rosal Club de Fútbol", pts: 8, j: 9, g: 2, e: 2, p: 5 },
-          { pos: 14, name: "C.D. Unión Deportiva El Pedroso", pts: 5, j: 8, g: 1, e: 2, p: 5 },
-          { pos: 15, name: "C.D. Unión Deportiva San Nicolás del Puerto", pts: 0, j: 8, g: 0, e: 0, p: 8 }
-        ],
-        "Grupo 2": [
-          { pos: 1, name: "C.D. Coronil", pts: 19, j: 8, g: 6, e: 1, p: 1 },
-          { pos: 2, name: "Badalotosa C.F.", pts: 18, j: 7, g: 6, e: 0, p: 1 },
-          { pos: 3, name: "Peña Bética Alcalá", pts: 14, j: 8, g: 4, e: 2, p: 2 },
-          { pos: 4, name: "Paradas Balompié", pts: 12, j: 7, g: 3, e: 3, p: 1 },
-          { pos: 5, name: "Unión Dva. La Jara", pts: 12, j: 8, g: 3, e: 3, p: 2 },
-          { pos: 6, name: "Marchena Bpié.", pts: 12, j: 8, g: 3, e: 3, p: 2 },
-          { pos: 7, name: "U.D. Marinaleda", pts: 11, j: 8, g: 3, e: 2, p: 3 },
-          { pos: 8, name: "Gilena C.F.", pts: 11, j: 8, g: 3, e: 2, p: 3 },
-          { pos: 9, name: "Agr. Dva. Carmona", pts: 10, j: 6, g: 3, e: 1, p: 2 },
-          { pos: 10, name: "La Barrera C.F.", pts: 10, j: 7, g: 3, e: 1, p: 3 },
-          { pos: 11, name: "La Roda C.F.", pts: 9, j: 8, g: 3, e: 0, p: 5 },
-          { pos: 12, name: "Estepa Industrial C.D.", pts: 4, j: 7, g: 1, e: 1, p: 5 },
-          { pos: 13, name: "C.D. Mosquito B", pts: 4, j: 8, g: 1, e: 1, p: 6 },
-          { pos: 14, name: "U.D. Consolación", pts: 3, j: 9, g: 1, e: 0, p: 8 }
-        ],
-        "Grupo 3": [
-          { pos: 1, name: "C.D. Tabladilla", pts: 20, j: 9, g: 6, e: 2, p: 1 },
-          { pos: 2, name: "Cuervo Deportivo", pts: 19, j: 9, g: 6, e: 1, p: 2 },
-          { pos: 3, name: "C.D. Miguel de Unamuno", pts: 19, j: 8, g: 6, e: 1, p: 1 },
-          { pos: 4, name: "C.D. Doctor Fleming", pts: 17, j: 7, g: 5, e: 2, p: 0 },
-          { pos: 5, name: "C.D. Montequinto", pts: 14, j: 9, g: 4, e: 2, p: 3 },
-          { pos: 6, name: "U.D. Fuente del Rey", pts: 13, j: 7, g: 4, e: 1, p: 2 },
-          { pos: 7, name: "C.D. Marismillas", pts: 13, j: 8, g: 4, e: 1, p: 3 },
-          { pos: 8, name: "C.D. Sam-Cam Dos Hermanas", pts: 10, j: 7, g: 3, e: 1, p: 3 },
-          { pos: 9, name: "C.D. Lebrija Alma", pts: 10, j: 8, g: 2, e: 4, p: 2 },
-          { pos: 10, name: "C.D. Cantely", pts: 6, j: 7, g: 1, e: 3, p: 3 },
-          { pos: 11, name: "C.D. Atlético Maribáñez", pts: 5, j: 8, g: 1, e: 2, p: 5 },
-          { pos: 12, name: "C.D. David Castedo B (DC 3)", pts: 4, j: 7, g: 1, e: 1, p: 5 },
-          { pos: 13, name: "La Motilla F.C.", pts: 4, j: 8, g: 1, e: 1, p: 6 },
-          { pos: 14, name: "Club Deportivo Fútbol Eterna Juventud", pts: 0, j: 8, g: 0, e: 0, p: 8 }
-        ],
-        "Grupo 4": [
-          { pos: 1, name: "Sevilla F.C., S.A.D.", pts: 27, j: 9, g: 9, e: 0, p: 0 },
-          { pos: 2, name: "Triaca F.C.", pts: 18, j: 9, g: 5, e: 3, p: 1 },
-          { pos: 3, name: "C.D. Montellano", pts: 17, j: 8, g: 5, e: 2, p: 1 },
-          { pos: 4, name: "Ciudad Jardín C.F.", pts: 17, j: 9, g: 5, e: 2, p: 2 },
-          { pos: 5, name: "Ibarburu C.F.", pts: 16, j: 8, g: 4, e: 4, p: 0 },
-          { pos: 6, name: "C.D. Colegio Claret", pts: 15, j: 8, g: 4, e: 3, p: 1 },
-          { pos: 7, name: "U.D. Bellavista", pts: 15, j: 9, g: 4, e: 3, p: 2 },
-          { pos: 8, name: "C.D. Mosquito A", pts: 14, j: 7, g: 4, e: 2, p: 1 },
-          { pos: 9, name: "C.D. Mairena", pts: 12, j: 7, g: 3, e: 3, p: 1 },
-          { pos: 10, name: "Andalucía Este C.F.", pts: 10, j: 9, g: 3, e: 1, p: 5 },
-          { pos: 11, name: "C.D. Rabesa", pts: 6, j: 8, g: 2, e: 0, p: 6 },
-          { pos: 12, name: "La Vino Tinto", pts: 4, j: 8, g: 1, e: 1, p: 6 },
-          { pos: 13, name: "C.D. Ishbiliya Balompié", pts: 3, j: 8, g: 1, e: 0, p: 7 },
-          { pos: 14, name: "Coripe C.F.", pts: 0, j: 8, g: 0, e: 0, p: 8 },
-          { pos: 15, name: "Club Jorge Juan Antonio Ulloa", pts: 0, j: 9, g: 0, e: 0, p: 9 }
-        ],
-        "Grupo 5": [
-          { pos: 1, name: "U.D. Soleá", pts: 24, j: 8, g: 8, e: 0, p: 0 },
-          { pos: 2, name: "C.D. Santiponce", pts: 24, j: 8, g: 8, e: 0, p: 0 },
-          { pos: 3, name: "Guillena C.F.", pts: 22, j: 9, g: 7, e: 1, p: 1 },
-          { pos: 4, name: "C.D. Unión Gerena", pts: 15, j: 8, g: 5, e: 0, p: 3 },
-          { pos: 5, name: "J.D. Bormujos", pts: 14, j: 9, g: 4, e: 2, p: 3 },
-          { pos: 6, name: "U.D. Loreto", pts: 14, j: 9, g: 4, e: 2, p: 3 },
-          { pos: 7, name: "C.D. San Jerónimo", pts: 14, j: 8, g: 4, e: 2, p: 2 },
-          { pos: 8, name: "C.D. Atlético San Juan", pts: 12, j: 9, g: 4, e: 0, p: 5 },
-          { pos: 9, name: "C.D. Aznalcóllar Fútbol Base", pts: 11, j: 9, g: 3, e: 2, p: 4 },
-          { pos: 10, name: "C.D. Castilblanco F.C.", pts: 9, j: 8, g: 3, e: 0, p: 5 },
-          { pos: 11, name: "C.D. Torre Reina", pts: 7, j: 8, g: 2, e: 1, p: 5 },
-          { pos: 12, name: "Real Betis Balompié S.A.D.", pts: 7, j: 9, g: 3, e: 1, p: 5 },
-          { pos: 13, name: "AA.AA. Colspe", pts: 6, j: 8, g: 2, e: 0, p: 6 },
-          { pos: 14, name: "Club Deportivo Galeones", pts: 1, j: 8, g: 0, e: 1, p: 7 },
-          { pos: 15, name: "El Ronquillo C.F.", pts: 0, j: 8, g: 0, e: 0, p: 8 }
-        ],
-        "Grupo 6": [
-          { pos: 1, name: "Mures C.F.", pts: 24, j: 8, g: 8, e: 0, p: 0 },
-          { pos: 2, name: "Huevar C.F.", pts: 16, j: 9, g: 4, e: 4, p: 1 },
-          { pos: 3, name: "C.D. Salteras", pts: 16, j: 9, g: 5, e: 1, p: 3 },
-          { pos: 4, name: "C.D. Almensilla", pts: 15, j: 9, g: 5, e: 0, p: 4 },
-          { pos: 5, name: "C.D. Albaida", pts: 13, j: 8, g: 4, e: 1, p: 3 },
-          { pos: 6, name: "U.D. Mairena del Aljarafe", pts: 13, j: 8, g: 4, e: 1, p: 3 },
-          { pos: 7, name: "Juventud Dva. Ginés", pts: 10, j: 7, g: 2, e: 4, p: 1 },
-          { pos: 8, name: "C.D. San Martín", pts: 10, j: 7, g: 3, e: 1, p: 3 },
-          { pos: 9, name: "C.D. Cantarrana", pts: 8, j: 8, g: 2, e: 2, p: 4 },
-          { pos: 10, name: "Umbrete C.F.", pts: 8, j: 8, g: 2, e: 2, p: 4 },
-          { pos: 11, name: "C.D. Carrión de los Céspedes", pts: 7, j: 7, g: 2, e: 1, p: 4 },
-          { pos: 12, name: "Atlético Libertad", pts: 7, j: 7, g: 2, e: 1, p: 4 },
-          { pos: 13, name: "R.C.D. Nueva Sevilla", pts: 6, j: 8, g: 1, e: 3, p: 4 },
-          { pos: 14, name: "Bormujos GSport F.S. Ciudad Inmobiliaria", pts: 1, j: 7, g: 0, e: 1, p: 6 }
-        ]
+        "Grupo 1": {
+          corte: "Actualizado 17 Nov 2026",
+          rows: [
+            { pos: 1, name: "Guadalcanal C.D.", pts: 21, j: 9, g: 6, e: 3, p: 0 },
+            { pos: 2, name: "C.D. Peñaflor F.S.", pts: 17, j: 8, g: 5, e: 2, p: 1 },
+            { pos: 3, name: "C.D. de Fútbol Cazalla Sierra", pts: 17, j: 9, g: 5, e: 2, p: 2 },
+            { pos: 4, name: "U.D. Constantina", pts: 16, j: 9, g: 5, e: 1, p: 3 },
+            { pos: 5, name: "C.D. Celti Puebla", pts: 14, j: 8, g: 4, e: 2, p: 2 },
+            { pos: 6, name: "Brenes Balompié", pts: 14, j: 8, g: 4, e: 2, p: 2 },
+            { pos: 7, name: "Alcalá del Río C.F.", pts: 13, j: 9, g: 4, e: 1, p: 4 },
+            { pos: 8, name: "C.D. Cantillana", pts: 12, j: 8, g: 3, e: 3, p: 2 },
+            { pos: 9, name: "Club Deportivo Oduciarosal", pts: 11, j: 8, g: 3, e: 2, p: 3 },
+            { pos: 10, name: "CD Priorato Juventud de Fútbol", pts: 11, j: 9, g: 3, e: 2, p: 4 },
+            { pos: 11, name: "Burguillos C.D.", pts: 9, j: 8, g: 3, e: 0, p: 5 },
+            { pos: 12, name: "C.D. Alcolea del Río F.C.", pts: 8, j: 8, g: 2, e: 2, p: 4 },
+            { pos: 13, name: "Cañada Rosal Club de Fútbol", pts: 8, j: 9, g: 2, e: 2, p: 5 },
+            { pos: 14, name: "C.D. Unión Deportiva El Pedroso", pts: 5, j: 8, g: 1, e: 2, p: 5 },
+            { pos: 15, name: "C.D. Unión Deportiva San Nicolás del Puerto", pts: 0, j: 8, g: 0, e: 0, p: 8 }
+          ]
+        },
+        "Grupo 2": {
+          corte: "JOR.1 (20/9/2026) a JOR.13 (13/12/2026)",
+          rows: [
+            { pos: 1, name: "C.D. Coronil", pts: 28, j: 11, g: 9, e: 1, p: 1, gf: 26, gc: 7, dg: "+19" },
+            { pos: 2, name: "Badolatosa C.F.", pts: 25, j: 11, g: 8, e: 1, p: 2, gf: 27, gc: 13, dg: "+14" },
+            { pos: 3, name: "Marchena Balompié", pts: 20, j: 12, g: 5, e: 5, p: 2, gf: 26, gc: 19, dg: "+7" },
+            { pos: 4, name: "Peña Bética Alcalá", pts: 20, j: 12, g: 6, e: 2, p: 4, gf: 22, gc: 17, dg: "+5" },
+            { pos: 5, name: "Paradas Balompié", pts: 18, j: 11, g: 5, e: 3, p: 3, gf: 26, gc: 15, dg: "+11" },
+            { pos: 6, name: "A.D. Carmona", pts: 18, j: 11, g: 5, e: 3, p: 3, gf: 26, gc: 21, dg: "+5" },
+            { pos: 7, name: "U.D. Marinaleda", pts: 17, j: 11, g: 5, e: 2, p: 4, gf: 17, gc: 13, dg: "+4" },
+            { pos: 8, name: "U.D. La Jara", pts: 16, j: 12, g: 4, e: 4, p: 4, gf: 14, gc: 12, dg: "+2" },
+            { pos: 9, name: "La Barrera C.F. B", pts: 16, j: 11, g: 5, e: 1, p: 5, gf: 28, gc: 31, dg: "-3" },
+            { pos: 10, name: "Gilena C.F.", pts: 14, j: 11, g: 4, e: 2, p: 5, gf: 10, gc: 17, dg: "-7" },
+            { pos: 11, name: "Estepa Industrial", pts: 11, j: 11, g: 3, e: 2, p: 6, gf: 17, gc: 15, dg: "+2" },
+            { pos: 12, name: "La Roda C.F.", pts: 10, j: 11, g: 3, e: 1, p: 7, gf: 11, gc: 26, dg: "-15" },
+            { pos: 13, name: "C.D. Mosquito", pts: 5, j: 11, g: 1, e: 2, p: 8, gf: 16, gc: 31, dg: "-15" },
+            { pos: 14, name: "Consolación", pts: 4, j: 12, g: 1, e: 1, p: 10, gf: 10, gc: 39, dg: "-29" },
+            { pos: 15, name: "U.D. Los Corrales", retirado: true }
+          ]
+        },
+        "Grupo 3": {
+          corte: "JOR.1 (20/9/2026) a JOR.13 (13/12/2026)",
+          rows: [
+            { pos: 1, name: "Cuervo Deportivo", pts: 25, j: 11, g: 8, e: 1, p: 2, gf: 22, gc: 7, dg: "+15" },
+            { pos: 2, name: "CD. DR. FLEMING", pts: 24, j: 11, g: 7, e: 3, p: 1, gf: 35, gc: 13, dg: "+22" },
+            { pos: 3, name: "Miguel de Unamuno", pts: 22, j: 11, g: 7, e: 1, p: 3, gf: 25, gc: 19, dg: "+6" },
+            { pos: 4, name: "U.D. Fuente del Rey", pts: 21, j: 11, g: 6, e: 3, p: 2, gf: 34, gc: 18, dg: "+16" },
+            { pos: 5, name: "Tabladilla C.D.", pts: 21, j: 12, g: 6, e: 3, p: 3, gf: 27, gc: 17, dg: "+10" },
+            { pos: 6, name: "C.D. Montequinto B", pts: 18, j: 12, g: 5, e: 3, p: 4, gf: 26, gc: 24, dg: "+2" },
+            { pos: 7, name: "C.D. Marismillas", pts: 17, j: 12, g: 5, e: 2, p: 5, gf: 24, gc: 19, dg: "+5" },
+            { pos: 8, name: "C.D. Cantely", pts: 16, j: 11, g: 4, e: 4, p: 3, gf: 19, gc: 21, dg: "-2" },
+            { pos: 9, name: "C.D. Lebrija Alma", pts: 16, j: 12, g: 4, e: 4, p: 4, gf: 16, gc: 22, dg: "-6" },
+            { pos: 10, name: "Sam-Cam Dos Hermanas", pts: 11, j: 11, g: 3, e: 2, p: 6, gf: 18, gc: 21, dg: "-3" },
+            { pos: 11, name: "David Castedo CD", pts: 10, j: 11, g: 3, e: 1, p: 7, gf: 20, gc: 27, dg: "-7" },
+            { pos: 12, name: "La Motilla F.C B", pts: 10, j: 11, g: 3, e: 1, p: 7, gf: 12, gc: 21, dg: "-9" },
+            { pos: 13, name: "Atlético Maribáñez", pts: 8, j: 11, g: 2, e: 2, p: 7, gf: 15, gc: 27, dg: "-12" },
+            { pos: 14, name: "Eterna Juventud", pts: 3, j: 11, g: 1, e: 0, p: 10, gf: 15, gc: 52, dg: "-37" },
+            { pos: 15, name: "Atlético Antoniano B", retirado: true }
+          ]
+        },
+        "Grupo 4": {
+          corte: "JOR.1 (20/9/2026) a JOR.13 (13/12/2026)",
+          rows: [
+            { pos: 1, name: "Sevilla F.C. D", pts: 31, j: 12, g: 10, e: 1, p: 1, gf: 66, gc: 5, dg: "+61" },
+            { pos: 2, name: "Ibarburu C.F.", pts: 28, j: 12, g: 8, e: 4, p: 0, gf: 40, gc: 12, dg: "+28" },
+            { pos: 3, name: "CD Mosquito B", pts: 24, j: 11, g: 7, e: 3, p: 1, gf: 33, gc: 9, dg: "+24" },
+            { pos: 4, name: "C.D. Colegio Claret", pts: 24, j: 12, g: 7, e: 3, p: 2, gf: 36, gc: 17, dg: "+19" },
+            { pos: 5, name: "Montellano C.D.", pts: 21, j: 12, g: 6, e: 3, p: 3, gf: 35, gc: 19, dg: "+16" },
+            { pos: 6, name: "C.D. Mairena B", pts: 21, j: 11, g: 6, e: 3, p: 2, gf: 28, gc: 12, dg: "+16" },
+            { pos: 7, name: "Triaca F.C.", pts: 21, j: 12, g: 6, e: 3, p: 3, gf: 27, gc: 17, dg: "+10" },
+            { pos: 8, name: "Ciudad Jardín C.F.", pts: 21, j: 12, g: 6, e: 3, p: 3, gf: 29, gc: 21, dg: "+8" },
+            { pos: 9, name: "U.D. Bellavista B", pts: 18, j: 12, g: 5, e: 3, p: 4, gf: 24, gc: 16, dg: "+8" },
+            { pos: 10, name: "Andalucia Este C.F.", pts: 17, j: 13, g: 5, e: 2, p: 6, gf: 28, gc: 32, dg: "-4" },
+            { pos: 11, name: "C.D. Rabesa", pts: 10, j: 12, g: 3, e: 1, p: 8, gf: 15, gc: 40, dg: "-25" },
+            { pos: 12, name: "Isbiliya Balompié", pts: 6, j: 12, g: 2, e: 0, p: 10, gf: 14, gc: 39, dg: "-25" },
+            { pos: 13, name: "Coripe C.F.", pts: 6, j: 12, g: 2, e: 0, p: 10, gf: 14, gc: 62, dg: "-48" },
+            { pos: 14, name: "La vino tinto", pts: 4, j: 12, g: 1, e: 1, p: 10, gf: 16, gc: 48, dg: "-32" },
+            { pos: 15, name: "Jorge Juan A. Ulloa", pts: 3, j: 13, g: 1, e: 0, p: 12, gf: 15, gc: 71, dg: "-56" }
+          ]
+        },
+        "Grupo 5": {
+          corte: "JOR.1 (20/9/2026) a JOR.13 (13/12/2026)",
+          rows: [
+            { pos: 1, name: "U.D. Santiponce", pts: 34, j: 12, g: 11, e: 1, p: 0, gf: 41, gc: 8, dg: "+33" },
+            { pos: 2, name: "U.D. Soleá", pts: 33, j: 12, g: 11, e: 0, p: 1, gf: 69, gc: 4, dg: "+65" },
+            { pos: 3, name: "Guillena C.F.", pts: 31, j: 12, g: 10, e: 1, p: 1, gf: 39, gc: 9, dg: "+30" },
+            { pos: 4, name: "J.D. Bormujos", pts: 23, j: 13, g: 7, e: 2, p: 4, gf: 35, gc: 21, dg: "+14" },
+            { pos: 5, name: "Aznalcóllar F.B.", pts: 23, j: 13, g: 7, e: 2, p: 4, gf: 31, gc: 24, dg: "+7" },
+            { pos: 6, name: "CD Unión Gerena", pts: 21, j: 12, g: 7, e: 0, p: 5, gf: 40, gc: 24, dg: "+16" },
+            { pos: 7, name: "C.D. San Jerónimo", pts: 21, j: 12, g: 6, e: 3, p: 3, gf: 21, gc: 24, dg: "-3" },
+            { pos: 8, name: "UD Loreto B", pts: 20, j: 12, g: 6, e: 2, p: 4, gf: 24, gc: 22, dg: "+2" },
+            { pos: 9, name: "Real Betis D", pts: 13, j: 12, g: 4, e: 1, p: 7, gf: 17, gc: 24, dg: "-7" },
+            { pos: 10, name: "CD Atlético San Juan", pts: 13, j: 12, g: 4, e: 1, p: 7, gf: 20, gc: 38, dg: "-18" },
+            { pos: 11, name: "C.D. Torre Reina", pts: 10, j: 12, g: 3, e: 1, p: 8, gf: 22, gc: 23, dg: "-1" },
+            { pos: 12, name: "Castilblanco F.C.", pts: 10, j: 12, g: 3, e: 1, p: 8, gf: 15, gc: 40, dg: "-25" },
+            { pos: 13, name: "AA.AA. Colspe", pts: 9, j: 12, g: 3, e: 0, p: 9, gf: 13, gc: 38, dg: "-25" },
+            { pos: 14, name: "Galeones CD", pts: 4, j: 12, g: 1, e: 1, p: 10, gf: 16, gc: 48, dg: "-32" },
+            { pos: 15, name: "El Ronquillo C.F.", pts: 0, j: 12, g: 0, e: 0, p: 12, gf: 11, gc: 67, dg: "-56" }
+          ]
+        },
+        "Grupo 6": {
+          corte: "JOR.1 (20/9/2026) a JOR.13 (13/12/2026)",
+          rows: [
+            { pos: 1, name: "Mures C.F", pts: 33, j: 11, g: 11, e: 0, p: 0, gf: 44, gc: 7, dg: "+37" },
+            { pos: 2, name: "C.D. Almensilla", pts: 21, j: 11, g: 7, e: 0, p: 4, gf: 32, gc: 15, dg: "+17" },
+            { pos: 3, name: "C.D. Salteras", pts: 20, j: 13, g: 6, e: 2, p: 5, gf: 23, gc: 27, dg: "-4" },
+            { pos: 4, name: "C.D. Albaida", pts: 19, j: 11, g: 6, e: 1, p: 4, gf: 14, gc: 10, dg: "+4" },
+            { pos: 5, name: "Juventud Dep. Gines", pts: 17, j: 11, g: 4, e: 5, p: 2, gf: 14, gc: 12, dg: "+2" },
+            { pos: 6, name: "Mairena del Aljarafe", pts: 17, j: 11, g: 5, e: 2, p: 4, gf: 16, gc: 17, dg: "-1" },
+            { pos: 7, name: "Huévar C.F.", pts: 17, j: 12, g: 4, e: 5, p: 3, gf: 14, gc: 17, dg: "-3" },
+            { pos: 8, name: "C.D. San Martín", pts: 16, j: 11, g: 5, e: 1, p: 5, gf: 11, gc: 12, dg: "-1" },
+            { pos: 9, name: "C.D. Cantarrana", pts: 14, j: 12, g: 4, e: 2, p: 6, gf: 15, gc: 15, dg: "0" },
+            { pos: 10, name: "Atlético Libertad", pts: 12, j: 11, g: 3, e: 3, p: 5, gf: 22, gc: 26, dg: "-4" },
+            { pos: 11, name: "Umbrete C.F.", pts: 10, j: 11, g: 2, e: 4, p: 5, gf: 12, gc: 21, dg: "-9" },
+            { pos: 12, name: "Nueva Sevilla", pts: 10, j: 11, g: 2, e: 4, p: 5, gf: 10, gc: 22, dg: "-12" },
+            { pos: 13, name: "Bormujos GSport F.S", pts: 8, j: 11, g: 2, e: 2, p: 7, gf: 10, gc: 25, dg: "-15" },
+            { pos: 14, name: "Carrión Céspedes", pts: 7, j: 11, g: 2, e: 1, p: 8, gf: 17, gc: 28, dg: "-11" },
+            { pos: 15, name: "Coria C.F. B", retirado: true }
+          ]
+        }
       }
     };
 
@@ -784,17 +828,18 @@
     function renderTable() {
       const selectedCat = categorySelect.value;
       const selectedGrp = groupSelect.value;
-      const rows = standingsData[selectedCat][selectedGrp] || [];
+      const groupData = standingsData[selectedCat][selectedGrp] || { corte: 'Actualizado', rows: [] };
+      const rows = groupData.rows || [];
 
       tableTitle.textContent = selectedCat + ' (' + selectedGrp + ')';
-      tableJornada.textContent = 'Actualizado 17 Nov 2026';
+      tableJornada.textContent = groupData.corte || 'Actualizado';
 
       standingsBody.innerHTML = '';
 
       if (rows.length === 0) {
         const tr = document.createElement('tr');
         const td = document.createElement('td');
-        td.colSpan = 7;
+        td.colSpan = 10;
         td.className = 'text-center';
         td.style.padding = '2rem';
         td.textContent = 'No hay datos de clasificación disponibles para este grupo.';
@@ -814,33 +859,37 @@
         tdName.className = 'font-bold';
         tdName.textContent = team.name;
 
-        const tdPts = document.createElement('td');
-        tdPts.className = 'text-center font-bold gold-text';
-        tdPts.textContent = team.pts;
-
-        const tdJ = document.createElement('td');
-        tdJ.className = 'text-center';
-        tdJ.textContent = team.j;
-
-        const tdG = document.createElement('td');
-        tdG.className = 'text-center';
-        tdG.textContent = team.g;
-
-        const tdE = document.createElement('td');
-        tdE.className = 'text-center';
-        tdE.textContent = team.e;
-
-        const tdP = document.createElement('td');
-        tdP.className = 'text-center';
-        tdP.textContent = team.p;
-
         tr.appendChild(tdPos);
         tr.appendChild(tdName);
-        tr.appendChild(tdPts);
-        tr.appendChild(tdJ);
-        tr.appendChild(tdG);
-        tr.appendChild(tdE);
-        tr.appendChild(tdP);
+
+        if (team.retirado) {
+          tr.className = 'retired-row';
+          const tdRet = document.createElement('td');
+          tdRet.colSpan = 8;
+          tdRet.className = 'text-center';
+          tdRet.textContent = '** RETIRADO **';
+          tr.appendChild(tdRet);
+          standingsBody.appendChild(tr);
+          return;
+        }
+
+        const cols = [
+          { val: team.pts, cls: 'text-center font-bold gold-text' },
+          { val: team.j, cls: 'text-center' },
+          { val: team.g, cls: 'text-center' },
+          { val: team.e, cls: 'text-center' },
+          { val: team.p, cls: 'text-center' },
+          { val: team.gf ?? '-', cls: 'text-center' },
+          { val: team.gc ?? '-', cls: 'text-center' },
+          { val: team.dg ?? '-', cls: 'text-center' }
+        ];
+
+        cols.forEach(c => {
+          const td = document.createElement('td');
+          td.className = c.cls;
+          td.textContent = c.val;
+          tr.appendChild(td);
+        });
 
         standingsBody.appendChild(tr);
       });
